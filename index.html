@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>90 East</title>
+<meta name="description" content="Leather goods from Dhaka, with one corner at 45 degrees.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Hind+Siliguri:wght@300;400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion, hushed: a luxury object, few hues, fine detail, air
+   IDEA   the page is a 90 East piece: every band has its top-right corner taken off at 45deg, the cut shows terracotta like the box stamp
+   PICTURE the card holder in leather, at the top, under a box lid that leaves through the corner; press it and the card slides out through the facet. Later: a globe on the 90th meridian, the piece assembling itself step by step, pieces at true size
+   COLOUR box off-white #F4EFE8 ground, leather brown #3B2A20 and black #1A1A1A, terracotta #B4532A only in the cut corners and focus
+   TYPE   Jost, light and wide like the logo's lettering; one family
+   LAYOUT laptop: title across the top, facts at its right, the card holder large beneath. phone: title, picture, facts */
+:root{color-scheme:light;--box:#F4EFE8;--tray:#EAE2D7;--ink:#1A1A1A;--brown:#3B2A20;--deep:#2A1D16;--clay:#B4532A;--mute:#5d5148;--line:#d7cdbf;--f:clamp(30px,7vw,96px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px;background:#2A1D16}
+body{margin:0;background:var(--clay);color:var(--ink);font:400 17px/1.6 Jost,"Century Gothic",Futura,"Segoe UI",sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+[hidden]{display:none!important}
+[lang=bn]{font-family:"Hind Siliguri","Noto Sans Bengali","Nirmala UI",sans-serif}
+.seam{position:fixed;left:max(10px,1.3vw);top:0;width:2px;height:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(to bottom,var(--clay) 0 8px,transparent 8px 13px);background-attachment:fixed}
+#hero-svg .lid{transition:transform 1.4s cubic-bezier(.65,0,.25,1),opacity 1.4s ease-in;pointer-events:none}
+#hero-svg .lid.gone{transform:translate(96px,-96px);opacity:0}
+.globe{width:100%;max-width:520px;height:auto;justify-self:center}
+.globe text{font-family:Jost,sans-serif;font-size:4.4px;fill:var(--box);paint-order:stroke;stroke:var(--brown);stroke-width:1.4px}
+.build{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,72px);margin-top:44px}
+.bstage{position:sticky;top:10vh;align-self:start;background:#232120;padding:clamp(14px,2.4vw,32px);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
+.bstage svg{width:100%;height:auto;display:block}
+.bcap{font-size:15px;color:#a89a8c;margin:12px 0 0;max-width:none}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{min-height:clamp(320px,56vh,560px);display:flex;flex-direction:column;justify-content:center;opacity:.5;transition:opacity .4s}
+.steps li.on{opacity:1}
+.steps .n{font-size:15px;color:#a89a8c;margin-bottom:6px}
+.steps p{color:#d8cfc6}
+#build .p,#build .ride{transition:transform 1.1s cubic-bezier(.5,0,.2,1);transform:translate(var(--x),var(--y))}
+#build .flip{transform-box:fill-box;transform-origin:center;transition:transform 1.1s cubic-bezier(.5,0,.2,1)}
+#build .fade{transition:opacity .6s}
+#build .stitch{transition:stroke-dashoffset 1.8s ease-in-out .5s}
+#build .ol{transition:stroke-width .8s,stroke .8s}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--clay);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.band{position:relative;padding:clamp(40px,6vw,96px) max(5vw,18px);clip-path:polygon(0 0,calc(100% - var(--f)) 0,100% var(--f),100% 100%,0 100%)}
+.in{max-width:1240px;margin:0 auto}
+.light{background:var(--box)}
+.dark{background:var(--brown);color:var(--box)}
+.black{background:var(--ink);color:var(--box)}
+h1,h2,h3{font-weight:300;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,4.6vw,58px);max-width:15em}
+h2{font-size:clamp(30px,3.4vw,44px);margin-bottom:.45em}
+h3{font-size:21px;font-weight:400;margin-bottom:.3em}
+p{margin:0 0 1em;max-width:62ch}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--mute)}
+.dark .lead,.black .lead{color:#d9cdbf}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:1px solid var(--ink);background:var(--ink);color:var(--box);font-family:inherit;font-size:16px;font-weight:500;line-height:1;letter-spacing:.04em;text-decoration:none;cursor:pointer;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
+.btn.ghost{background:transparent linear-gradient(to bottom left,transparent calc(50% - .7px),var(--ink) calc(50% - .7px),var(--ink) calc(50% + .7px),transparent calc(50% + .7px)) no-repeat top right/12px 12px;color:var(--ink)}
+.dark .btn,.black .btn{background:var(--box);color:var(--ink);border-color:var(--box)}
+.btn:hover{background:var(--brown);border-color:var(--brown);color:var(--box)}
+.btn.ghost:hover{background-color:var(--ink);color:var(--box)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+nav{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin:calc(-1 * clamp(16px,3vw,56px)) 0 clamp(36px,5vw,72px);padding-right:calc(var(--f) * .6)}
+nav .logo{display:block;width:150px;color:var(--ink)}
+nav .links{display:flex;gap:22px;margin-left:auto;overflow-x:auto;white-space:nowrap}
+nav .links a{text-decoration:none;font-size:16px;padding:10px 0}
+nav .links a:hover{text-decoration:underline;text-underline-offset:6px}
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"p t" "p a";gap:24px clamp(32px,4vw,64px);align-items:end}
+.hero h1{grid-area:t}
+.hero .aside{grid-area:a;align-self:start}
+.hero h1{font-size:clamp(36px,3.7vw,52px)}
+.hero .pic{grid-area:p;display:flex;flex-direction:column;align-items:center;align-self:center}
+.facts{display:grid;grid-template-columns:auto auto;gap:6px 24px;margin:0 0 22px}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0;text-align:right;white-space:nowrap}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+#hero-svg{width:min(100%,700px);height:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#hero-svg .card{transition:transform .9s cubic-bezier(.2,.75,.25,1)}
+#hero-svg .ann{transition:opacity .4s}
+#hero-svg.out .ann,#hero-svg.closed .ann{opacity:0}
+.hint{font-size:15px;color:var(--mute);margin:10px 0 0;text-align:center}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:center}
+.diagram{width:100%;height:auto}
+.diagram text{font-family:Jost,sans-serif;fill:var(--box);font-size:4.2px;paint-order:stroke;stroke:var(--brown);stroke-width:1.2px}
+.pieces{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
+.stage{background:var(--tray);border:1px solid var(--line);min-height:380px;display:flex;flex-direction:column;justify-content:center;padding:clamp(16px,3vw,40px);overflow-x:auto;position:sticky;top:16px;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%)}
+.stage .view{display:flex;justify-content:center;align-items:center;min-height:300px}
+.stage .view svg{height:auto;display:block;flex:none}
+.stage.true .view{justify-content:flex-start}
+.view3d{width:100%;aspect-ratio:3/2;touch-action:pan-y;cursor:grab;position:relative}
+.view3d:active{cursor:grabbing}
+.view3d canvas{width:100%!important;height:100%!important;display:block}
+.turn{margin-top:12px}
+.stage .note{font-size:14px;color:var(--mute);margin:14px 0 0;max-width:none}
+.controls{display:grid;gap:22px}
+.group{display:grid;gap:8px}
+.label{font-size:15px;color:var(--mute)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:inherit;font-size:16px;line-height:1;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--box)}
+.sw{display:inline-flex;align-items:center;gap:10px}
+.sw i{display:inline-block;width:18px;height:18px;border:1px solid var(--box);outline:1px solid var(--ink)}
+input[type=text]{font-family:inherit;font-size:18px;letter-spacing:.3em;text-transform:uppercase;width:9em;min-height:48px;padding:0 14px;border:1px solid var(--ink);background:var(--box);color:var(--ink)}
+.err{color:#8f2f12;font-size:15px;margin:0;min-height:1.4em}
+.toggle{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.toggle label{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.toggle input{width:20px;height:20px;accent-color:var(--ink)}
+.linkbtn{background:none;border:0;padding:10px 0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.spec{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.spec dt{color:var(--mute)}
+.spec dd{margin:0}
+.ticket{background:#FBF8F3 linear-gradient(to bottom left,transparent calc(50% - .6px),#cdbfae calc(50% - .6px),#cdbfae calc(50% + .6px),transparent calc(50% + .6px)) no-repeat top right/22px 22px;border:1px solid #cdbfae;padding:18px 22px 14px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}
+.tk-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;padding-right:18px}
+.tk-head h3{margin:0;font-size:19px}
+.tk-head svg{width:58px;flex:none;color:var(--clay)}
+.tk-rows{display:grid;grid-template-columns:max-content minmax(0,1fr);margin:0}
+.tk-rows dt,.tk-rows dd{margin:0;padding:7px 0;border-bottom:1px solid #e6dccf}
+.tk-rows dt{color:var(--mute);padding-right:18px}
+.tk-rows dd{text-align:right}
+.ticket .price{font-size:34px;font-weight:300;margin:10px 0 2px;white-space:nowrap}
+.ticket p{font-size:15px;color:var(--mute);margin:0 0 6px}
+.ticket .tk-foot{border-top:1px dashed #cdbfae;padding-top:10px;margin:12px 0 0;font-size:14px}
+.orderbtns{display:grid;gap:10px;margin-top:14px}
+.orderbtns .btn{width:100%}
+.status{font-size:15px;margin:4px 0 0;min-height:1.5em}
+.sun{font-size:14px;color:var(--mute);margin:4px 0 0;text-align:center;max-width:none}
+.gwrap{display:flex;flex-direction:column;align-items:center}
+.globe{cursor:grab;touch-action:pan-y}
+.globe:active{cursor:grabbing}
+.gcap{font-size:15px;color:#d9cdbf;text-align:center;margin:10px 0 0;min-height:1.6em}
+.lp{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:clamp(40px,5vw,72px);padding-top:clamp(32px,4vw,56px);border-top:1px solid var(--line)}
+.lpview{background:var(--tray);border:1px solid var(--line);padding:clamp(16px,3vw,36px);display:flex;justify-content:center;clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
+.lpview svg{width:min(100%,440px);height:auto}
+.sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.sr:focus-visible+label{outline:2px solid var(--clay);outline-offset:3px}
+.wipe{position:fixed;inset:0;z-index:60;background:var(--clay);pointer-events:none;display:flex;align-items:center;justify-content:center;clip-path:polygon(100% 0,100% 0,100% 0)}
+.wipe svg{width:min(34vw,180px);opacity:0;transition:opacity .15s}
+.wipe.in{clip-path:polygon(-100% 0,100% 0,100% 200%);transition:clip-path .42s cubic-bezier(.7,0,.3,1)}
+.wipe.in svg{opacity:1;transition:opacity .2s .2s}
+.wipe.out{clip-path:polygon(0 100%,0 100%,0 100%);transition:clip-path .5s cubic-bezier(.7,0,.3,1)}.macro{width:100%;height:auto;display:block}
+.made{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:36px}
+.made p{color:#cfc6bd;font-size:16px}
+.co{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:start}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:12px 0;border-bottom:1px solid var(--line)}
+th{font-weight:400;color:var(--mute)}
+td.n,th.n{text-align:right;white-space:nowrap}
+td.n{font-size:20px}
+.eid{border:1px solid var(--ink);padding:16px 18px;margin:22px 0}
+footer.band{background:var(--deep);color:var(--box);padding-bottom:40px}
+.foot{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,3fr));gap:32px}
+.foot .logo{width:170px;color:var(--box)}
+.foot p{color:#cfc3b6;font-size:15px}
+.foot h3{font-size:17px}
+.small{font-size:14px;color:#a89a8c;margin-top:40px;max-width:none}
+dialog{border:0;padding:0;max-width:min(92vw,620px);background:var(--box);color:var(--ink)}
+dialog::backdrop{background:rgba(26,26,26,.72)}
+.cal{padding:24px}
+.frame{margin:18px 0;display:flex;justify-content:center;overflow:hidden}
+.frame div{border:2px dashed var(--clay);border-radius:3.2mm;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:14px;text-align:center;padding:8px}
+input[type=range]{width:100%;accent-color:var(--clay);min-height:44px}
+@media(max-width:900px){.seam{display:none}.lp{grid-template-columns:minmax(0,1fr)}.build{grid-template-columns:minmax(0,1fr)}.bstage{position:sticky;top:0;z-index:2;margin:0 calc(-1 * max(5vw,18px));clip-path:none}.steps li{min-height:clamp(300px,62vh,560px)}.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "p" "a"}.two,.pieces,.co{grid-template-columns:minmax(0,1fr)}.stage{position:static}.made{grid-template-columns:repeat(2,minmax(0,1fr))}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){nav .logo{width:120px}nav .links{width:100%;margin-left:0;order:3;gap:16px}nav .links a{font-size:15px}.diagram text{font-size:5.6px}#hero-svg .ann text{font-size:4.6px}.made,.foot{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr) auto}.stage{min-height:300px}}
+@media(pointer:fine){body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M2 2h10l6 6v10H2z' fill='none' stroke='%23F4EFE8' stroke-width='3'/%3E%3Cpath d='M2 2h10l6 6v10H2z' fill='none' stroke='%23B4532A' stroke-width='1.5'/%3E%3C/svg%3E") 2 2,auto}a,button,.btn,.linkbtn,label[for],#hero-svg,input[type=checkbox],.steps li{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M2 2h10l6 6v10H2z' fill='%23B4532A' stroke='%23F4EFE8' stroke-width='1.5'/%3E%3C/svg%3E") 2 2,pointer}input[type=text]{cursor:text}.globe{cursor:grab}}
+@media(prefers-reduced-motion:reduce){.wipe{display:none}html{scroll-behavior:auto}#hero-svg .card,#hero-svg .lid,#build *{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="seam" id="seam" aria-hidden="true"></div>
+<div class="wipe" id="wipe" aria-hidden="true"><svg viewBox="-6 -6 271 112" fill="#F4EFE8"><use href="#mark"/></svg></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="1.5" numOctaves="2" seed="9" result="n"/>
+      <feDiffuseLighting in="n" surfaceScale="1.4" lighting-color="#ffffff" result="l"><feDistantLight azimuth="225" elevation="50"/></feDiffuseLighting>
+    </filter>
+    <filter id="grainHero" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="1.5" numOctaves="2" seed="9" result="n"/>
+      <feDiffuseLighting in="n" surfaceScale="1.4" lighting-color="#ffffff" result="l"><feDistantLight id="heroLight" azimuth="225" elevation="50"/></feDiffuseLighting>
+    </filter>
+    <pattern id="pg" width="4" height="4" patternUnits="userSpaceOnUse"></pattern>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".11"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+    <symbol id="wordmark" viewBox="-6 -6 557 112">
+      <path d="M0,34 A34,34 0 1 0 68,34 A34,34 0 1 0 0,34 Z M6,34 A28,28 0 1 0 62,34 A28,28 0 1 0 6,34 Z" fill-rule="evenodd"/>
+      <path d="M54.9,52.7 L59.15,56.93 L16.25,100 L7.78,100 Z"/>
+      <path transform="translate(98 0)" d="M0,50 A29,50 0 1 0 58,50 A29,50 0 1 0 0,50 Z M6,50 A23,44 0 1 0 52,50 A23,44 0 1 0 6,50 Z" fill-rule="evenodd"/>
+      <path transform="translate(168 0)" d="M0,0 H19 L31,12 V31 H0 Z M3.6,3.6 H17.51 L27.4,13.49 V27.4 H3.6 Z" fill-rule="evenodd"/>
+      <path transform="translate(227 0)" d="M0,0 H50 V6 H6 V47 H43 V53 H6 V94 H50 V100 H0 Z"/>
+      <path transform="translate(303 0)" d="M0,100 L38,-2 L76,100 L69.6,100 L38,15.19 L6.4,100 Z"/>
+      <path transform="translate(303 0)" d="M17.7,67 L58.3,67 L60.54,73 L15.46,73 Z"/>
+      <path transform="translate(403 0)" d="M48.28,10.38 A27,27 0 1 0 27,54 A20,20 0 1 1 11.24,86.31 L6.51,90.01 A26,26 0 1 0 27,48 A21,21 0 1 1 43.55,14.07 Z"/>
+      <path transform="translate(483 0)" d="M0,0 H62 V6 H34 V100 H28 V6 H0 Z"/>
+    </symbol>
+    <symbol id="mark" viewBox="-6 -6 271 112">
+      <path d="M0,34 A34,34 0 1 0 68,34 A34,34 0 1 0 0,34 Z M7,34 A27,27 0 1 0 61,34 A27,27 0 1 0 7,34 Z" fill-rule="evenodd"/>
+      <path d="M54.34,51.82 L59.34,56.72 L16.96,100 L7.16,100 Z"/>
+      <path transform="translate(90 0)" d="M0,50 A29,50 0 1 0 58,50 A29,50 0 1 0 0,50 Z M7,50 A22,43 0 1 0 51,50 A22,43 0 1 0 7,50 Z" fill-rule="evenodd"/>
+      <path transform="translate(158 0)" d="M0,0 H19 L31,12 V31 H0 Z M4.2,4.2 H17.26 L26.8,13.74 V26.8 H4.2 Z" fill-rule="evenodd"/>
+      <path transform="translate(209 0)" d="M0,0 H50 V7 H7 V46.5 H43 V53.5 H7 V93 H50 V100 H0 Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="band light" id="top">
+  <div class="in">
+    <nav aria-label="Main">
+      <a class="logo" href="#top" aria-label="90 East, home"><svg viewBox="-6 -6 557 112" fill="currentColor" role="img" aria-hidden="true"><use href="#wordmark"/></svg></a>
+      <div class="links"><a href="#facet">The facet</a><a href="#pieces">Pieces</a><a href="#made">Made in Dhaka</a><a href="#companies">For companies</a></div>
+    </nav>
+    <div class="hero">
+      <h1>Leather goods from Dhaka, with one corner at 45°.</h1>
+      <div class="aside">
+        <p class="lead">Every 90 East piece carries the same signature: the top-right corner, taken off. On the card holder it does a job. The corner of your card shows past it, so a thumb can push the card out.</p>
+        <dl class="facts">
+          <dt>Card holder</dt><dd>Tk 1,450</dd>
+          <dt>Slim wallet</dt><dd>Tk 2,450</dd>
+          <dt>Pre-orders open</dt><dd>18 January 2027</dd>
+        </dl>
+        <div class="row"><a class="btn" href="#pieces">Reserve a piece</a><button class="btn ghost" id="push" type="button" aria-pressed="false">Push the card out</button></div>
+      </div>
+      <div class="pic">
+        <svg id="hero-svg" viewBox="-4 -21 114 95" role="img" aria-label="A dark brown 90 East card holder. The corner of a card shows through the cut corner."></svg>
+        <p class="hint" id="hint" aria-live="polite"></p>
+        <p class="sun" id="sun"></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band dark" id="facet">
+  <div class="in two">
+    <div>
+      <h2>Why the corner, and why 90 East</h2>
+      <p class="lead">Dhaka sits at 90 degrees east. A corner is a 90° angle, and east is the right-hand side. So the name points at the one corner we take away.</p>
+      <p>The facet is the same on everything we make: 45°, on the top-right as you carry the piece, 22 mm along each side. There is no logo on the front. You know a 90 East piece by its shape.</p>
+      <p>On the wallet, the stitching turns along the facet. On the card holder it leaves about 3.5 mm of card showing, enough for a thumb.</p>
+      <p>In Bangla, the name is <span lang="bn">৯০° পূর্ব</span>.</p>
+    </div>
+    <div class="gwrap"><svg class="globe" id="globe" viewBox="-64 -64 128 128" tabindex="0" role="img" aria-label="A globe centred on the 90th meridian east, with Dhaka marked at 23.8 degrees north, 90.4 degrees east. Drag or use the arrow keys to turn it."></svg>
+      <p class="gcap" id="gcap">Drag the globe. It always comes back to 90°E.</p></div>
+  </div>
+</section>
+<section class="band light" id="pieces">
+  <div class="in">
+    <h2>The pieces</h2>
+    <p class="lead">Three to start. Pick one, choose the leather, add initials if you like, and see it at its real size.</p>
+    <div class="pieces">
+      <div class="stage" id="stage">
+        <div class="view" id="view"></div>
+        <div class="view3d" id="view3d" hidden role="img" aria-label="A 3D view of the piece. Drag to turn it."></div>
+        <div class="seg turn" id="turn" role="group" aria-label="Turn the piece" hidden><button type="button" data-v="front">Front</button><button type="button" data-v="back">Back</button><button type="button" data-v="edge">Edge</button><button type="button" data-v="three">Three-quarter</button></div>
+        <p class="note" id="note">Drawn to scale from the maker's spec sheet. Photographs of the first pieces follow in January.</p>
+      </div>
+      <div class="controls">
+        <div class="group"><span class="label" id="l-piece">Piece</span>
+          <div class="seg" role="group" aria-labelledby="l-piece" id="seg-piece"></div></div>
+        <div class="group"><span class="label" id="l-col">Leather</span>
+          <div class="seg" role="group" aria-labelledby="l-col" id="seg-col"></div></div>
+        <div class="group"><label class="label" for="ini">Initials, pressed on the front (optional)</label>
+          <input type="text" id="ini" maxlength="3" autocomplete="off" spellcheck="false" placeholder="ABC" aria-describedby="ini-err">
+          <p class="err" id="ini-err" aria-live="polite"></p></div>
+        <div class="toggle"><label for="true"><input type="checkbox" id="true"> Show at true size</label><button class="linkbtn" type="button" id="cal-open">Match your screen</button></div>
+        <dl class="spec" id="spec"></dl>
+        <div class="ticket" id="ticket">
+          <div class="tk-head"><h3>Your order</h3><svg viewBox="-6 -6 271 112" fill="currentColor" aria-hidden="true"><use href="#mark"/></svg></div>
+          <dl class="tk-rows" id="tk-rows"></dl>
+          <div class="price" id="price"></div>
+          <p id="pay"></p>
+          <p class="tk-foot" id="tk-foot"></p>
+        </div>
+        <div class="orderbtns">
+          <a class="btn" id="send" href="#" hidden>Send this order on WhatsApp</a>
+          <button class="btn" id="copy" type="button">Copy this order</button>
+          <p class="status" id="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band black" id="made">
+  <div class="in">
+    <h2>Made in Dhaka, edge by edge</h2>
+    <p class="lead">Bangladesh tans some of the finest leather in the world, mostly for other people's names. We cut, stitch and finish ours in Dhaka, to one written standard for every piece. Here is the card holder, from four flat pieces to the one in your pocket.</p>
+    <div class="build">
+      <div class="bstage">
+        <svg id="build" viewBox="0 0 220 134" data-step="1" role="img" aria-label="The card holder being assembled, step 1 of 5: four cut pieces."></svg>
+        <p class="bcap" id="bcap" aria-live="polite">Step 1 of 5: cut</p>
+      </div>
+      <ol class="steps" id="steps">
+        <li data-s="1" class="on"><span class="n">Step 1</span><h3>Cut</h3><p>Four pieces of full-grain leather: two body panels, cut as a mirrored pair, and two pockets. Each within a millimetre of the spec sheet.</p></li>
+        <li data-s="2"><span class="n">Step 2</span><h3>Finish the edges nobody can reach later</h3><p>The pocket mouths and the facet are sanded and painted first. Once the pieces are joined, those edges are inside the work.</p></li>
+        <li data-s="3"><span class="n">Step 3</span><h3>Glue</h3><p>Each pocket goes onto its panel along a 3 mm strip, left, bottom and right. The top stays open, because that is where your cards go.</p></li>
+        <li data-s="4"><span class="n">Step 4</span><h3>Stitch</h3><p>The halves go back to back with the facets lined up. One line of stitching runs down, along and up, 3 mm from the edge. The facet itself is never stitched.</p></li>
+        <li data-s="5"><span class="n">Step 5</span><h3>Sand, paint, done</h3><p>The stitched edges are sanded level and painted twice, until four layers read as one. A card goes in, and its corner shows past the facet. 90°E is pressed small into the back; the front stays clear.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+<section class="band light" id="companies">
+  <div class="in">
+    <div class="co">
+      <div>
+        <h2>Gifts for your team</h2>
+        <p class="lead">From 20 pieces, each with your logo pressed quietly into the back. Never on the front and never in colour, so it stays something people carry.</p>
+        <div class="eid">For Eid ul-Fitr 2027: orders with the deposit paid and logo proof approved by 14 February 2027 arrive before Eid, subject to quantity.</div>
+        <p>Pay 50% to confirm and the rest on delivery. Delivery within three weeks of the approved proof, inside Dhaka included.</p>
+        <button class="btn" type="button" id="co-copy">Copy a company enquiry</button>
+        <p class="status" id="co-status" aria-live="polite"></p>
+      </div>
+      <table aria-label="Company prices per piece, gift box and logo included">
+        <thead><tr><th>Piece</th><th class="n">20 to 49</th><th class="n">50 or more</th></tr></thead>
+        <tbody id="co-table"></tbody>
+      </table>
+    </div>
+    <div class="lp">
+      <div class="lpview" id="lpview"></div>
+      <div>
+        <h3>See your logo pressed in</h3>
+        <p>Choose your company's logo file and we show it pressed into the back of a card holder, small and without colour, as it will be made. The file stays in this browser; nothing is uploaded.</p>
+        <div class="row"><input class="sr" type="file" id="logo-file" accept="image/png,image/jpeg,image/svg+xml,image/webp"><label class="btn ghost" for="logo-file">Choose a logo file</label><button class="linkbtn" type="button" id="logo-reset" hidden>Show the example again</button></div>
+        <p class="err" id="logo-err" aria-live="polite"></p>
+        <p class="label">PNG, JPG, SVG or WebP. A logo on a plain or see-through background works best.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="band">
+  <div class="in">
+    <div class="foot">
+      <div><svg class="logo" viewBox="-6 -6 557 112" fill="currentColor" role="img" aria-label="90 East"><use href="#wordmark"/></svg><p style="margin-top:14px">Leather goods designed and made in Dhaka, Bangladesh.</p><p><span lang="bn">৯০° পূর্ব, ঢাকা</span><br>23.8°N 90.4°E</p></div>
+      <div><h3>Ordering</h3><p>Book a plain piece with Tk 300 by bKash and pay the rest on delivery. Pieces with initials are paid in full before we make them.</p></div>
+      <div><h3>Delivery</h3><p>By courier across Bangladesh. The delivery charge is confirmed with your order.</p></div>
+      <div><h3>Contact</h3><p id="contact">Our WhatsApp number and Instagram go up here when pre-orders open on 18 January 2027.</p></div>
+    </div>
+    <p class="small">© 2026 90 East, Dhaka. Products are shown as scale drawings until photographs are ready.</p>
+  </div>
+</footer>
+
+<dialog id="cal" aria-labelledby="cal-h">
+  <form class="cal" method="dialog" id="cal-form">
+    <h3 id="cal-h">Match your screen</h3>
+    <p>Hold any bank card flat against the screen inside the dashed outline. Move the slider until the outline meets the card's edges. Every piece then shows at its real size on this screen.</p>
+    <div class="frame"><div id="cal-card">A bank card is 85.6 × 54 mm</div></div>
+    <label class="label" for="cal-range">Outline size</label>
+    <input type="range" id="cal-range" min="2" max="12" step="0.01">
+    <div class="row" style="margin-top:14px"><button class="btn" type="submit" value="save" id="cal-save">Save and show true size</button><button class="btn ghost" type="submit" value="cancel">Cancel</button></div>
+  </form>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+  const CONTACT = { whatsapp: '' }; // full number with country code, e.g. '8801XXXXXXXXX', set on 18 January 2027
+
+  const LEATHER = {
+    brown: { name: 'Dark brown', base: '#3B2A20', edge: '#1f130c', stitch: '#5c4636', press: '#33241b', pd: '#21150e', pl: '#5a4433' },
+    black: { name: 'Black', base: '#211f1e', edge: '#0a0909', stitch: '#3d3937', press: '#191716', pd: '#000000', pl: '#5a5551' }
+  };
+  const PIECES = {
+    ch: { name: 'Card holder', code: 'CH-01', size: '98 × 66 mm', inside: 'Three pockets, one each side and one in the centre. Holds four to six cards.', price: 1450, co: [1050, 950], w: 98, h: 66 },
+    bf: { name: 'Slim wallet', code: 'BF-01', size: '105 × 88 mm closed', inside: 'Two card slots, two hidden pockets and a note pocket that takes a 1,000-taka note flat. Holds up to ten cards.', price: 2450, co: [1850, 1700], w: 105, h: 88 },
+    set: { name: 'Gift set', code: 'Set', size: 'Card holder and slim wallet', inside: 'Both pieces in one 90 East box, in the same leather.', price: 3600, co: [2700, 2500], w: 231, h: 104 }
+  };
+  const SHAPE = {
+    ch: { A: 'M5,0 H76 L98,22 V61 a5,5 0 0 1 -5,5 H5 a5,5 0 0 1 -5,-5 V5 a5,5 0 0 1 5,-5 Z', B: 'M0,22 H98 V61 a5,5 0 0 1 -5,5 H5 a5,5 0 0 1 -5,-5 Z', st: 'M3,1.4 V61 a2,2 0 0 0 2,2 H93 a2,2 0 0 0 2,-2 V23', ini: [7, 60.6], w: 98, h: 66 },
+    bf: { A: 'M0,0 H83 L105,22 V83 a5,5 0 0 1 -5,5 H0 Z', st: 'M79.76,1.4 L102,23.24 V83 a2,2 0 0 1 -2,2 H2', ini: [8, 81.6], w: 105, h: 88 }
+  };
+  const tk = n => 'Tk ' + n.toLocaleString('en-US');
+  let uidN = 0;
+  const uid = () => 'u' + (++uidN);
+
+  const panel = (d, c, w, h, filt = 'grain') => {
+    const id = uid();
+    return `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${c.base}"/>` +
+      `<rect clip-path="url(#${id})" x="-2" y="-2" width="${w + 4}" height="${h + 4}" fill="#fff" filter="url(#${filt})" opacity=".5" style="mix-blend-mode:multiply"/>` +
+      `<path d="${d}" fill="url(#sheen)"/><path d="${d}" fill="none" stroke="${c.edge}" stroke-width=".8"/>`;
+  };
+  const pressed = (t, x, y, c, size) => t ? `<g font-family="Jost,sans-serif" font-weight="500" font-size="${size}" letter-spacing=".7">` +
+    `<text x="${x + .2}" y="${y + .2}" fill="${c.pl}">${t}</text><text x="${x - .16}" y="${y - .16}" fill="${c.pd}">${t}</text><text x="${x}" y="${y}" fill="${c.press}">${t}</text></g>` : '';
+
+  function holder(c, ini, card, filt) {
+    const s = SHAPE.ch;
+    let out = `<path d="${s.A}" transform="translate(1.6 2.4)" fill="#1A1A1A" opacity=".16"/>`;
+    if (card) {
+      out += `<g class="card" id="card"><rect x="6.2" y="9" width="85.6" height="54" rx="3.18" fill="#B4532A"/>` +
+        `<use href="#mark" x="11.5" y="11.4" width="12.4" height="5.1" fill="#F4EFE8"/>` +
+        `<text x="11.8" y="22.2" font-family="Jost,sans-serif" font-size="3.7" font-weight="300" fill="#F4EFE8">Pre-orders open 18 January 2027</text>` +
+        `<rect x="74" y="11.4" width="12" height="8.6" rx="1.4" fill="#d9a77f" opacity=".85"/></g>`;
+    }
+    out += panel(s.A, c, s.w, s.h, filt) + panel(s.B, c, s.w, s.h, filt) +
+      `<path d="${s.st}" fill="none" stroke="${c.stitch}" stroke-width=".42" stroke-dasharray="1.7 1.05" stroke-linecap="round"/>` +
+      pressed(ini, s.ini[0], s.ini[1], c, 4.4);
+    if (card) out += `<g class="ann" aria-hidden="true"><path d="M84,-6.2 L89.6,8.6" stroke="#5d5148" stroke-width=".25"/><circle cx="89.9" cy="9.4" r=".7" fill="#B4532A"/>` +
+      `<text x="82.6" y="-5.2" text-anchor="end" font-family="Jost,sans-serif" font-size="3.4" fill="#5d5148">Press or drag the card holder</text></g>` +
+      `<rect id="hit" x="58" y="-21" width="50" height="45" fill="transparent" style="touch-action:none"/>`;
+    return out;
+  }
+  function wallet(c, ini) {
+    const s = SHAPE.bf, id = uid();
+    return `<path d="${s.A}" transform="translate(1.6 2.4)" fill="#1A1A1A" opacity=".16"/>` + panel(s.A, c, s.w, s.h) +
+      `<clipPath id="${id}"><path d="${s.A}"/></clipPath><rect clip-path="url(#${id})" x="0" y="0" width="7" height="88" fill="url(#fold)"/>` +
+      `<path d="${s.st}" fill="none" stroke="${c.stitch}" stroke-width=".42" stroke-dasharray="1.7 1.05" stroke-linecap="round"/>` +
+      pressed(ini, s.ini[0], s.ini[1], c, 4.6);
+  }
+  function drawPiece(kind, c, ini) {
+    if (kind === 'ch') return { w: 102, h: 70, x: -1, y: -1, body: holder(c, ini, false) };
+    if (kind === 'bf') return { w: 109, h: 92, x: -1, y: -1, body: wallet(c, ini) };
+    const tray = 'M-8,-8 H177 L223,38 V96 H-8 Z';
+    return { w: 235, h: 108, x: -10, y: -10, body: `<path d="${tray}" fill="#E2D8CB" stroke="#cbbfae" stroke-width=".5"/>` +
+      `<path d="M-4,-4 H175 L219,40 V92 H-4 Z" fill="none" stroke="#d3c7b8" stroke-width=".5"/>` +
+      `<use href="#mark" x="125" y="2" width="20" height="8" fill="#B4532A"/>` +
+      `<g>${wallet(c, ini)}</g><g transform="translate(116 18)">${holder(c, '', false)}</g>` };
+  }
+
+  /* hero */
+  const hero = document.getElementById('hero-svg');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const LID = 'M-3,-6 H83 L104,15 V71 H-3 Z';
+  hero.innerHTML = holder(LEATHER.brown, '', true, 'grainHero') +
+    `<g class="lid" id="lid" aria-hidden="true"><path d="${LID}" transform="translate(1.2 1.8)" fill="#1A1A1A" opacity=".12"/>` +
+    `<path d="${LID}" fill="#EFE7DC" stroke="#d3c6b6" stroke-width=".4"/><path d="M-1,-4 H82.2 L102,15.8 V69 H-1 Z" fill="none" stroke="#e2d7c9" stroke-width=".3"/>` +
+    `<use href="#mark" x="32" y="18" width="34" height="14" fill="#B4532A"/>` +
+    `<text x="49" y="44.5" text-anchor="middle" font-family="'Hind Siliguri','Noto Sans Bengali','Nirmala UI',sans-serif" font-size="6.2" font-weight="300" fill="#B4532A">৯০° পূর্ব</text>` +
+    `<text x="49" y="52" text-anchor="middle" font-family="Jost,sans-serif" font-size="3.2" letter-spacing=".9" fill="#8a7a6b">DHAKA</text></g>`;
+  const lid = document.getElementById('lid');
+  if (still) lid.style.display = 'none';
+  else { hero.classList.add('closed'); setTimeout(() => lid.classList.add('gone'), 700); lid.addEventListener('transitionend', () => { lid.style.display = 'none'; hero.classList.remove('closed'); }, { once: true }); }
+  const card = document.getElementById('card'), pushBtn = document.getElementById('push'), hint = document.getElementById('hint');
+  const MAX = 26;
+  let out = false, drag = null;
+  const setCard = (mm, anim) => { card.style.transition = anim ? '' : 'none'; card.style.transform = `translateY(${-mm}px)`; };
+  const setOut = v => {
+    out = v; setCard(v ? MAX : 0, true); hero.classList.toggle('out', v);
+    pushBtn.setAttribute('aria-pressed', String(v)); pushBtn.textContent = v ? 'Slide the card back' : 'Push the card out';
+    hint.textContent = v ? 'Pre-orders open on 18 January 2027.' : '';
+  };
+  pushBtn.addEventListener('click', () => setOut(!out));
+  hero.addEventListener('pointerdown', e => {
+    const m = hero.getScreenCTM(); if (!m) return;
+    drag = { y: e.clientY, start: out ? MAX : 0, scale: m.d, moved: 0 };
+    hero.setPointerCapture(e.pointerId);
+  });
+  hero.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const d = (drag.y - e.clientY) / drag.scale; drag.moved = Math.max(drag.moved, Math.abs(d));
+    setCard(Math.min(MAX, Math.max(0, drag.start + d)), false);
+  });
+  const end = e => {
+    if (!drag) return;
+    const d = (drag.y - e.clientY) / drag.scale, pos = drag.start + d, moved = drag.moved; drag = null;
+    if (moved < 2) setOut(!out); else setOut(pos > MAX / 2);
+  };
+  hero.addEventListener('pointerup', end);
+  hero.addEventListener('pointercancel', () => { drag = null; setOut(out); });
+  if (!still) setTimeout(() => { if (!out) { setCard(6, true); setTimeout(() => { if (!out) setCard(0, true); }, 900); } }, 2500);
+
+  /* the leather catches the light: the grain's highlight follows the pointer */
+  const light = document.getElementById('heroLight'), pic = document.querySelector('.hero .pic');
+  /* when nobody is pointing, the light comes from where the sun stands over Dhaka right now */
+  const sunNow = () => {
+    const r = Math.PI / 180, d = Date.now() / 86400000 + 2440587.5 - 2451545.0;
+    const g = (357.529 + 0.98560028 * d) * r, q = 280.459 + 0.98564736 * d;
+    const L = (q + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * r, e = (23.439 - 0.00000036 * d) * r;
+    const ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L)), dec = Math.asin(Math.sin(e) * Math.sin(L));
+    const H = ((18.697374558 + 24.06570982441908 * d) % 24) * 15 * r + 90.41 * r - ra, lat = 23.81 * r;
+    const el = Math.asin(Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos(H));
+    const az = Math.atan2(-Math.sin(H), Math.tan(dec) * Math.cos(lat) - Math.sin(lat) * Math.cos(H));
+    return { el: el / r, az: (az / r + 360) % 360 };
+  };
+  const dhakaTime = () => { try { return new Date().toLocaleTimeString('en-US', { timeZone: 'Asia/Dhaka', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } };
+  const applySun = () => {
+    if (!light) return;
+    const s = sunNow(), lamp = s.el < 0, fe = light.parentNode, t = dhakaTime();
+    light.setAttribute('azimuth', lamp ? '225' : ((s.az - 90 + 360) % 360).toFixed(1));
+    light.setAttribute('elevation', lamp ? '40' : Math.min(72, Math.max(14, s.el)).toFixed(1));
+    fe.setAttribute('lighting-color', lamp ? '#ffd3a1' : s.el < 10 ? '#ffe6c8' : '#ffffff');
+    const where = s.az < 180 ? 'east' : 'west';
+    document.getElementById('sun').textContent = lamp ? `It is night in Dhaka${t ? ', ' + t : ''}. The leather is lit by a lamp.` :
+      `Lit as the sun stands over Dhaka now${t ? ', ' + t : ''}: from the ${s.el < 10 ? 'low ' : ''}${where}.`;
+  };
+  applySun(); setInterval(applySun, 60000);
+  if (light && pic && !still && window.matchMedia('(pointer: fine)').matches) {
+    let raf = 0, ev = null;
+    pic.addEventListener('pointermove', e => {
+      ev = e;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const r = hero.getBoundingClientRect(), dx = ev.clientX - (r.left + r.width * .45), dy = ev.clientY - (r.top + r.height * .6);
+        light.setAttribute('azimuth', (Math.atan2(dy, dx) * 180 / Math.PI).toFixed(1));
+        light.setAttribute('elevation', (66 - Math.min(1, Math.hypot(dx, dy) / (r.width * .6)) * 36).toFixed(1));
+      });
+    });
+    pic.addEventListener('pointerleave', applySun);
+  }
+
+  /* globe on the 90th meridian: drag it and it turns, let go and it comes back */
+  {
+    const g = document.getElementById('globe'), cap = document.getElementById('gcap'), R = 56, rad = d => d * Math.PI / 180, P0 = rad(18);
+    const fmt = l => { const v = Math.round(((l % 360) + 540) % 360 - 180); return v >= 0 ? v + '°E' : -v + '°W'; };
+    const draw = l0 => {
+      const L0 = rad(l0);
+      const pr = (lat, lon) => {
+        const p = rad(lat), l = rad(lon) - L0;
+        return [R * Math.cos(p) * Math.sin(l), -R * (Math.cos(P0) * Math.sin(p) - Math.sin(P0) * Math.cos(p) * Math.cos(l)),
+          Math.sin(P0) * Math.sin(p) + Math.cos(P0) * Math.cos(p) * Math.cos(l) > 0];
+      };
+      const line = pts => { let d = '', pen = false; for (const [x, y, v] of pts) { if (v) { d += (pen ? 'L' : 'M') + x.toFixed(2) + ',' + y.toFixed(2); pen = true; } else pen = false; } return d; };
+      let grat = '';
+      for (let lat = -75; lat <= 75; lat += 15) { const pts = []; for (let lon = 0; lon <= 360; lon += 3) pts.push(pr(lat, lon)); grat += `<path d="${line(pts)}"${lat === 0 ? ' stroke-width=".55"' : ''}/>`; }
+      for (let lon = 0; lon < 360; lon += 15) { if (lon === 90) continue; const pts = []; for (let lat = -90; lat <= 90; lat += 3) pts.push(pr(lat, lon)); grat += `<path d="${line(pts)}"/>`; }
+      const mer = []; for (let lat = -90; lat <= 90; lat += 2) mer.push(pr(lat, 90));
+      const [dx, dy, dv] = pr(23.8, 90.4), [tx, ty, tv] = pr(80, 90);
+      g.innerHTML = `<circle r="${R}" fill="#33241b" stroke="#F4EFE8" stroke-opacity=".55" stroke-width=".5"/>` +
+        `<g fill="none" stroke="#F4EFE8" stroke-opacity=".24" stroke-width=".28">${grat}</g>` +
+        `<path d="${line(mer)}" fill="none" stroke="#B4532A" stroke-width="1.1"/>` +
+        (tv ? `<text x="${(tx + 2.4).toFixed(2)}" y="${(ty - 1).toFixed(2)}">90°E</text>` : '') +
+        (dv ? `<path d="M${(dx - 2).toFixed(2)},${(dy - 2).toFixed(2)} h2.5 l1.5,1.5 v2.5 h-4 Z" fill="#F4EFE8"/>` +
+          `<text x="${(dx + 4.4).toFixed(2)}" y="${(dy + 1.5).toFixed(2)}">Dhaka</text>` +
+          `<text x="${(dx + 4.4).toFixed(2)}" y="${(dy + 7).toFixed(2)}" style="font-size:3.4px;fill:#d9cdbf">23.8°N 90.4°E</text>` : '');
+    };
+    let lam = 90, anim = 0, drag = null, idle = 0;
+    const home = () => {
+      cancelAnimationFrame(anim);
+      if (still) { lam = 90; draw(lam); cap.textContent = 'Drag the globe. It always comes back to 90°E.'; return; }
+      const from = lam, t0 = performance.now(), dur = 1200, c1 = 1.5;
+      const step = now => {
+        const k = Math.min(1, (now - t0) / dur), e = 1 + (c1 + 1) * (k - 1) ** 3 + c1 * (k - 1) ** 2;
+        lam = from + (90 - from) * e; draw(lam);
+        if (k < 1) anim = requestAnimationFrame(step); else { lam = 90; draw(90); cap.textContent = 'Back at 90°E. Dhaka is on it.'; }
+      };
+      anim = requestAnimationFrame(step);
+    };
+    g.addEventListener('pointerdown', e => { cancelAnimationFrame(anim); drag = { x: e.clientX, l: lam }; g.setPointerCapture(e.pointerId); });
+    g.addEventListener('pointermove', e => {
+      if (!drag) return;
+      lam = drag.l - (e.clientX - drag.x) * 0.55; draw(lam);
+      cap.textContent = `Centred on ${fmt(lam)}. Let go and it turns back to 90°E.`;
+    });
+    const up = () => { if (drag) { drag = null; home(); } };
+    g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up);
+    g.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault(); cancelAnimationFrame(anim);
+      lam += e.key === 'ArrowLeft' ? -20 : 20; draw(lam);
+      cap.textContent = `Centred on ${fmt(lam)}.`;
+      clearTimeout(idle); idle = setTimeout(home, 900);
+    });
+    draw(90);
+  }
+  /* the card holder, built step by step as the steps scroll past */
+  {
+    let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    let dots = ''; for (let i = 0; i < 28; i++) dots += `<circle cx="${(rnd() * 4).toFixed(2)}" cy="${(rnd() * 4).toFixed(2)}" r="${(.12 + rnd() * .24).toFixed(2)}" fill="${rnd() > .5 ? '#000' : '#fff'}" opacity="${(.05 + rnd() * .12).toFixed(2)}"/>`;
+    document.getElementById('pg').innerHTML = dots;
+    const AF = 'M5,0 H76 L98,22 V61 a5,5 0 0 1 -5,5 H5 a5,5 0 0 1 -5,-5 V5 a5,5 0 0 1 5,-5 Z';
+    const AM = 'M22,0 H93 a5,5 0 0 1 5,5 V61 a5,5 0 0 1 -5,5 H5 a5,5 0 0 1 -5,-5 V22 Z';
+    const BB = 'M0,0 H98 V39 a5,5 0 0 1 -5,5 H5 a5,5 0 0 1 -5,-5 Z';
+    const ST = 'M3,1.4 V61 a2,2 0 0 0 2,2 H93 a2,2 0 0 0 2,-2 V23';
+    const c = LEATHER.brown;
+    const piece = (d, top, lab, ly, glue) => `<path d="${d}" fill="${c.base}"/><path d="${d}" fill="url(#pg)"/><path d="${d}" fill="url(#sheen)"/>` +
+      `<path class="ol" d="${d}" fill="none" stroke="${c.edge}" stroke-width=".5"/>` +
+      (glue ? `<path class="fade glue" d="M1.5,0 V39 a3.5,3.5 0 0 0 3.5,3.5 H93 a3.5,3.5 0 0 0 3.5,-3.5 V0" fill="none" stroke="#e8c27a" stroke-width="3" stroke-opacity=".5" opacity="0"/>` : '') +
+      `<path class="fade top" d="${top}" fill="none" stroke="#f1e2cd" stroke-width="1.1" stroke-linecap="round" opacity="0"/>` +
+      `<text class="fade lab" x="49" y="${ly}" text-anchor="middle" font-family="Jost,sans-serif" font-size="10" font-weight="300" fill="#F4EFE8" fill-opacity=".5">${lab}</text>`;
+    const b = document.getElementById('build');
+    b.innerHTML = `<g class="p" id="a2"><g class="flip" id="a2f">${piece(AM, 'M0,22 L22,0 H93', 'A', 40)}</g></g>` +
+      `<g class="p" id="b2" style="transition:transform 1.1s cubic-bezier(.5,0,.2,1),opacity .5s .5s"><g class="flip">${piece(BB, 'M0,0 H98', 'B', 29, true)}</g></g>` +
+      `<g class="ride" id="cardg"><rect class="fade" id="bcard" x="6.2" y="9" width="85.6" height="54" rx="3.18" fill="#B4532A" opacity="0"/></g>` +
+      `<g class="p" id="a1">${piece(AF, 'M5,0 H76 L98,22', 'A', 40)}</g>` +
+      `<g class="p" id="b1">${piece(BB, 'M0,0 H98', 'B', 29, true)}</g>` +
+      `<g class="ride" id="stg"><mask id="sm" maskUnits="userSpaceOnUse" x="-5" y="-5" width="110" height="80"><path class="stitch" id="smp" d="${ST}" fill="none" stroke="#fff" stroke-width="2.4"/></mask>` +
+      `<path d="${ST}" fill="none" stroke="#7a604c" stroke-width=".55" stroke-dasharray="1.7 1.05" stroke-linecap="round" mask="url(#sm)"/></g>`;
+    const smp = document.getElementById('smp'), L = Math.ceil(smp.getTotalLength ? smp.getTotalLength() : 210);
+    smp.style.strokeDasharray = L; smp.style.strokeDashoffset = L;
+    const POS = {
+      1: { a1: [6, 6], b1: [6, 82], a2: [116, 6], b2: [116, 82] },
+      2: { a1: [6, 6], b1: [6, 82], a2: [116, 6], b2: [116, 82] },
+      3: { a1: [6, 6], b1: [6, 28], a2: [116, 6], b2: [116, 28] },
+      4: { a1: [6, 6], b1: [6, 28], a2: [6, 6], b2: [6, 28] },
+      5: { a1: [61, 34], b1: [61, 56], a2: [61, 34], b2: [61, 56] }
+    };
+    const NAMES = ['cut', 'finish the edges nobody can reach later', 'glue', 'stitch', 'sand, paint, done'];
+    const $b = id => document.getElementById(id), lis = [...document.querySelectorAll('#steps li')];
+    let cur = 0;
+    const setStep = n => {
+      if (n === cur) return; cur = n;
+      const p = POS[n];
+      for (const k of ['a1', 'b1', 'a2', 'b2']) { const el = $b(k); el.style.setProperty('--x', p[k][0] + 'px'); el.style.setProperty('--y', p[k][1] + 'px'); }
+      for (const k of ['cardg', 'stg']) { const el = $b(k); el.style.setProperty('--x', p.a1[0] + 'px'); el.style.setProperty('--y', p.a1[1] + 'px'); }
+      $b('a2f').style.transform = n >= 4 ? 'scale(-1,1)' : '';
+      $b('b2').style.opacity = n >= 4 ? 0 : 1;
+      b.querySelectorAll('.lab').forEach(e => { e.style.opacity = n === 1 ? 1 : 0; });
+      b.querySelectorAll('.top').forEach(e => { e.style.opacity = n === 2 ? 1 : 0; });
+      b.querySelectorAll('.glue').forEach(e => { e.style.opacity = n === 3 ? 1 : 0; });
+      b.querySelectorAll('.ol').forEach(e => { e.style.strokeWidth = n === 5 ? '1.1' : '.5'; e.style.stroke = n === 5 ? '#120904' : ''; });
+      $b('bcard').style.opacity = n === 5 ? 1 : 0;
+      smp.style.strokeDashoffset = n >= 4 ? 0 : L;
+      lis.forEach(li => li.classList.toggle('on', +li.dataset.s === n));
+      $b('bcap').textContent = `Step ${n} of 5: ${NAMES[n - 1]}`;
+      b.setAttribute('aria-label', `The card holder being assembled, step ${n} of 5: ${NAMES[n - 1]}.`);
+    };
+    setStep(1);
+    const stepIO = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) setStep(+e.target.dataset.s); }, { rootMargin: '-45% 0px -45% 0px' });
+    lis.forEach(li => { stepIO.observe(li); li.addEventListener('click', () => setStep(+li.dataset.s)); });
+  }
+
+  /* a stitch line sews itself down the left edge as you scroll */
+  {
+    const seam = document.getElementById('seam'); let queued = false;
+    const draw = () => { queued = false; const h = document.documentElement, p = h.scrollTop / Math.max(1, h.scrollHeight - innerHeight); seam.style.height = (Math.min(1, p) * 100).toFixed(2) + 'vh'; };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(draw); } }, { passive: true });
+    draw();
+  }
+  /* pieces */
+  const state = { piece: 'ch', col: 'brown', ini: '', trueSize: false, ppm: 96 / 25.4 };
+  try { const s = JSON.parse(localStorage.getItem('90e') || '{}'); if (s.ppm > 2 && s.ppm < 12) state.ppm = s.ppm; if (s.col in LEATHER) state.col = s.col; } catch (e) {}
+  const save = () => { try { localStorage.setItem('90e', JSON.stringify({ ppm: state.ppm, col: state.col })); } catch (e) {} };
+  const $ = id => document.getElementById(id);
+  $('seg-piece').innerHTML = Object.entries(PIECES).map(([k, p]) => `<button type="button" data-k="${k}">${p.name}</button>`).join('');
+  $('seg-col').innerHTML = Object.entries(LEATHER).map(([k, c]) => `<button type="button" data-k="${k}"><span class="sw"><i style="background:${c.base}"></i>${c.name}</span></button>`).join('');
+  $('co-table').innerHTML = Object.values(PIECES).map(p => `<tr><td>${p.name}</td><td class="n">${tk(p.co[0])}</td><td class="n">${tk(p.co[1])}</td></tr>`).join('');
+
+  const message = () => {
+    const p = PIECES[state.piece];
+    return `Hello 90 East, I would like to reserve: ${p.name}, ${LEATHER[state.col].name.toLowerCase()}` +
+      (state.ini ? `, initials ${state.ini.split('').join('.')}.` : ', no initials.') + ` Price ${tk(p.price)}. Reference 90E-${state.piece.toUpperCase()}-${state.col === 'brown' ? 'BR' : 'BK'}${state.ini ? '-' + state.ini : ''}.`;
+  };
+  function render() {
+    const p = PIECES[state.piece], c = LEATHER[state.col], d = drawPiece(state.piece, c, state.ini);
+    const view = $('view');
+    view.innerHTML = `<svg viewBox="${d.x} ${d.y} ${d.w} ${d.h}" role="img" aria-label="${p.name} in ${c.name.toLowerCase()} leather${state.ini ? ', initials ' + state.ini : ''}">${d.body}</svg>`;
+    const svg = view.firstChild;
+    $('stage').classList.toggle('true', state.trueSize);
+    svg.style.width = state.trueSize ? (d.w * state.ppm).toFixed(1) + 'px' : (state.piece === 'set' ? '100%' : 'min(100%, 460px)');
+    $('note').textContent = (view3d.ok && !state.trueSize) ? "Drag to turn it over. Built to scale from the maker's spec sheet; photographs follow in January." : state.trueSize ? `Shown at true size, ${p.size}. If it looks wrong, use "Match your screen".` :
+      "Drawn to scale from the maker's spec sheet. Photographs of the first pieces follow in January.";
+    for (const b of $('seg-piece').children) b.setAttribute('aria-pressed', String(b.dataset.k === state.piece));
+    for (const b of $('seg-col').children) b.setAttribute('aria-pressed', String(b.dataset.k === state.col));
+    $('spec').innerHTML = `<dt>Size</dt><dd>${p.size}</dd><dt>Inside</dt><dd>${p.inside}</dd><dt>Leather</dt><dd>Full-grain cow, ${c.name.toLowerCase()}. Thread and edges match.</dd>`;
+    const ref = `90E-${state.piece.toUpperCase()}-${state.col === 'brown' ? 'BR' : 'BK'}${state.ini ? '-' + state.ini : ''}`;
+    $('tk-rows').innerHTML = `<dt>Piece</dt><dd>${p.name}</dd><dt>Leather</dt><dd>${c.name}</dd><dt>Initials</dt><dd>${state.ini || 'None'}</dd>`;
+    $('tk-foot').textContent = `Reference ${ref}. Packed in Dhaka, 23.8°N 90.4°E.`;
+    $('price').textContent = tk(p.price);
+    renderLogo();
+    update3D();    $('pay').textContent = state.ini ? `Initials ${state.ini} included. Pieces with initials are paid in full by bKash before we make them.` :
+      'Book it with Tk 300 by bKash and pay the rest on delivery.';
+    const send = $('send');
+    if (CONTACT.whatsapp) { send.hidden = false; send.href = 'https://wa.me/' + CONTACT.whatsapp + '?text=' + encodeURIComponent(message()); }
+  }
+  $('seg-piece').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state.piece = b.dataset.k; render(); } });
+  $('seg-col').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state.col = b.dataset.k; save(); render(); } });
+  $('ini').addEventListener('input', e => {
+    const raw = e.target.value.toUpperCase();
+    if (/[^A-Z]/.test(raw)) { $('ini-err').textContent = 'Use up to three letters, A to Z.'; state.ini = raw.replace(/[^A-Z]/g, ''); e.target.value = state.ini; }
+    else { $('ini-err').textContent = ''; state.ini = raw; }
+    render();
+  });
+  $('true').addEventListener('change', e => { state.trueSize = e.target.checked; render(); });
+
+  const copyText = async (text, el, done) => {
+    try { await navigator.clipboard.writeText(text); el.textContent = done; }
+    catch (err) { el.textContent = 'Copying is blocked here. Your order: ' + text; }
+  };
+  $('copy').addEventListener('click', () => copyText(message(), $('status'), CONTACT.whatsapp ? 'Copied.' :
+    'Copied. Paste it to us on WhatsApp once pre-orders open on 18 January 2027.'));
+  $('co-copy').addEventListener('click', () => copyText('Hello 90 East, we would like a company gift order. Pieces: ___. Quantity: ___. Delivery date: ___. Company: ___.',
+    $('co-status'), 'Copied. Fill in the blanks and send it to us once our WhatsApp number is up.'));
+  if (CONTACT.whatsapp) $('contact').textContent = 'WhatsApp: +' + CONTACT.whatsapp;
+
+  /* 3D: the piece, built in millimetres, to turn over in your hand */
+  const view3d = { ok: false };
+  function update3D() {
+    const v = view3d, host = $('view3d'), show = v.ok && !state.trueSize;
+    host.hidden = !show; $('turn').hidden = !show; $('view').hidden = show;
+    if (show) v.rebuild();
+  }
+  (() => {
+    const T = window.THREE; if (!T) return;
+    let renderer;
+    try { renderer = new T.WebGLRenderer({ antialias: true, alpha: true }); if (!renderer.getContext()) return; } catch (e) { return; }
+    const host = $('view3d'), P = Math.PI;
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    renderer.outputEncoding = T.sRGBEncoding;
+    host.appendChild(renderer.domElement);
+    const scene = new T.Scene(), cam = new T.PerspectiveCamera(28, 1.5, 1, 4000);
+    scene.add(new T.HemisphereLight(0xfff4e6, 0x2a1d16, .7));
+    const sunL = new T.DirectionalLight(0xffffff, 1.15); scene.add(sunL);
+    const fill = new T.DirectionalLight(0xffffff, .28); fill.position.set(-120, -60, 160); scene.add(fill);
+    /* pebble grain as a bump map: soft speckles, blurred */
+    const grain = (() => {
+      const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+      x.fillStyle = '#808080'; x.fillRect(0, 0, 256, 256);
+      let s = 13; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+      for (let i = 0; i < 2600; i++) { const g = 70 + rnd() * 120 | 0; x.fillStyle = `rgb(${g},${g},${g})`; x.beginPath(); x.arc(rnd() * 256, rnd() * 256, 1.2 + rnd() * 2.6, 0, 7); x.fill(); }
+      const c2 = document.createElement('canvas'); c2.width = c2.height = 256; const y = c2.getContext('2d'); y.filter = 'blur(1.2px)'; y.drawImage(c, 0, 0);
+      const t = new T.CanvasTexture(c2); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(1 / 16, 1 / 16); return t;
+    })();
+    const lin = hex => new T.Color(hex).convertSRGBToLinear();
+    const shapeOf = (w, h, f, r) => {
+      const s = new T.Shape(); s.moveTo(r.bl, 0); s.lineTo(w - r.br, 0); if (r.br) s.absarc(w - r.br, r.br, r.br, -P / 2, 0, false);
+      s.lineTo(w, h - f); s.lineTo(w - f, h); s.lineTo(r.tl, h); if (r.tl) s.absarc(r.tl, h - r.tl, r.tl, P / 2, P, false);
+      s.lineTo(0, r.bl); if (r.bl) s.absarc(r.bl, r.bl, r.bl, P, P * 1.5, false); return s;
+    };
+    const pocketOf = (w, h, r) => { const s = new T.Shape(); s.moveTo(r, 0); s.lineTo(w - r, 0); s.absarc(w - r, r, r, -P / 2, 0, false); s.lineTo(w, h); s.lineTo(0, h); s.lineTo(0, r); s.absarc(r, r, r, P, P * 1.5, false); return s; };
+    const roundOf = (w, h, r) => { const s = new T.Shape(); s.moveTo(r, 0); s.lineTo(w - r, 0); s.absarc(w - r, r, r, -P / 2, 0, false); s.lineTo(w, h - r); s.absarc(w - r, h - r, r, 0, P / 2, false); s.lineTo(r, h); s.absarc(r, h - r, r, P / 2, P, false); s.lineTo(0, r); s.absarc(r, r, r, P, P * 1.5, false); return s; };
+    const ext = (shape, depth, z, mats) => { const m = new T.Mesh(new T.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: .3, bevelSize: .3, bevelSegments: 2, curveSegments: 14 }), mats); m.position.z = z; return m; };
+    const stitches = (pts, zAt, mat) => {
+      const marks = [];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [x1, y1] = pts[i], [x2, y2] = pts[i + 1], L = Math.hypot(x2 - x1, y2 - y1), a = Math.atan2(y2 - y1, x2 - x1);
+        for (let d = 1; d < L - .5; d += 2.75) marks.push([x1 + (x2 - x1) * d / L, y1 + (y2 - y1) * d / L, a]);
+      }
+      const geo = new T.BoxGeometry(1.6, .42, .26), mesh = new T.InstancedMesh(geo, mat, marks.length * 2), o = new T.Object3D();
+      marks.forEach(([x, y, a], i) => { for (const side of [1, -1]) { o.position.set(x, y, zAt(y) * side); o.rotation.set(0, 0, a); o.updateMatrix(); mesh.setMatrixAt(i * 2 + (side > 0 ? 0 : 1), o.matrix); } });
+      return mesh;
+    };
+    const decal = (w, h, draw) => {
+      const c = document.createElement('canvas'); c.width = Math.round(w * 24); c.height = Math.round(h * 24);
+      draw(c.getContext('2d'), c.width, c.height);
+      const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding;
+      return new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({ map: tex, transparent: true, roughness: .85, polygonOffset: true, polygonOffsetFactor: -2 }));
+    };
+    const emboss = (x, c, draw) => { x.save(); x.translate(3, 3); x.fillStyle = c.pl; draw(); x.restore(); x.save(); x.translate(-2, -2); x.fillStyle = c.pd; draw(); x.restore(); x.fillStyle = c.press; draw(); };
+    const markPaths = [...document.querySelectorAll('#mark path')].map(p => { const m = /translate\(([\d.]+)/.exec(p.getAttribute('transform') || ''); return { dx: m ? +m[1] : 0, d: new Path2D(p.getAttribute('d')), rule: p.getAttribute('fill-rule') || 'nonzero' }; });
+    const backMark = (c, w, h) => decal(w, h, (x, W, H) => { const k = Math.min(W / 271, H / 112); x.translate((W - 271 * k) / 2 + 6 * k, (H - 112 * k) / 2 + 6 * k); x.scale(k, k); emboss(x, c, () => markPaths.forEach(p => { x.save(); x.translate(p.dx, 0); x.fill(p.d, p.rule); x.restore(); })); });
+    const initials = (c, w, h, txt) => decal(w, h, (x, W, H) => { x.font = `500 ${H * .78}px Jost, "Century Gothic", sans-serif`; x.textBaseline = 'middle'; let px = 6; for (const ch of txt) { emboss(x, c, () => x.fillText(ch, px, H / 2)); px += x.measureText(ch).width + H * .12; } });
+    const holder3d = (c, ini) => {
+      const g = new T.Group(), lm = new T.MeshStandardMaterial({ color: lin(c.base), roughness: .78, bumpMap: grain, bumpScale: .9 }), em = new T.MeshStandardMaterial({ color: lin(c.edge), roughness: .32 });
+      g.add(ext(shapeOf(98, 66, 22, { bl: 5, br: 5, tl: 5 }), 2.6, -1.3, [lm, em]));
+      g.add(ext(pocketOf(98, 44, 5), .9, 1.6, [lm, em]));
+      g.add(ext(pocketOf(98, 44, 5), .9, -2.5, [lm, em]));
+      const card = ext(roundOf(85.6, 54, 3.18), .5, -.25, new T.MeshStandardMaterial({ color: lin('#B4532A'), roughness: .55 })); card.position.set(6.2, 3, -.25); g.add(card);
+      g.add(stitches([[3, 64.6], [3, 5], [5, 3], [93, 3], [95, 5], [95, 43]], y => y < 44 ? 2.84 : 1.64, new T.MeshStandardMaterial({ color: lin(c.stitch), roughness: .6 })));
+      if (ini) { const d = initials(c, 26, 8, ini); d.position.set(20, 7, 2.84); g.add(d); }
+      const bm = backMark(c, 26, 10.7); bm.position.set(49, 11, -2.84); bm.rotation.y = P; g.add(bm);
+      g.position.set(-49, -33, 0); const w = new T.Group(); w.add(g); return w;
+    };
+    const wallet3d = (c, ini) => {
+      const g = new T.Group(), lm = new T.MeshStandardMaterial({ color: lin(c.base), roughness: .78, bumpMap: grain, bumpScale: .9 }), em = new T.MeshStandardMaterial({ color: lin(c.edge), roughness: .32 });
+      g.add(ext(shapeOf(105, 88, 22, { bl: 0, br: 5, tl: 0 }), 6.4, -3.2, [lm, em]));
+      g.add(stitches([[79.76, 86.6], [102, 64.76], [102, 5], [100, 3], [2, 3]], () => 3.54, new T.MeshStandardMaterial({ color: lin(c.stitch), roughness: .6 })));
+      if (ini) { const d = initials(c, 26, 8, ini); d.position.set(21, 8, 3.54); g.add(d); }
+      const bm = backMark(c, 26, 10.7); bm.position.set(52.5, 12, -3.54); bm.rotation.y = P; g.add(bm);
+      g.position.set(-52.5, -44, 0); const w = new T.Group(); w.add(g); return w;
+    };
+    let model = null, ry = -.42, rx = .2, tween = 0, intro = true;
+    const fit = () => {
+      const w = host.clientWidth || 600, h = host.clientHeight || 400;
+      renderer.setSize(w, h, false); cam.aspect = w / h;
+      if (model) { const s = new T.Box3().setFromObject(model).getBoundingSphere(new T.Sphere()); const fov = cam.fov * P / 180, fh = Math.min(fov, 2 * Math.atan(Math.tan(fov / 2) * cam.aspect)); cam.position.set(0, 0, s.radius / Math.sin(fh / 2) * .8); cam.lookAt(0, 0, 0); }
+      cam.updateProjectionMatrix(); draw();
+    };
+    const draw = () => { if (model) { model.rotation.set(rx, ry, 0); renderer.render(scene, cam); } };
+    const light = () => {
+      const s = sunNow(), night = s.el < 0, a = ((s.az - 90 + 360) % 360) * P / 180, e = (night ? 40 : Math.min(72, Math.max(16, s.el))) * P / 180;
+      sunL.position.set(Math.cos(e) * Math.cos(a) * 300, -Math.cos(e) * Math.sin(a) * 300, Math.sin(e) * 300 + 80);
+      sunL.color.set(night ? 0xffd3a1 : s.el < 10 ? 0xffe6c8 : 0xffffff); sunL.intensity = night ? .95 : 1.15;
+    };
+    const dispose = o => o.traverse(n => { if (n.geometry) n.geometry.dispose(); if (n.material) [].concat(n.material).forEach(m => { if (m.map) m.map.dispose(); m.dispose(); }); });
+    const go = (y, x) => {
+      cancelAnimationFrame(tween);
+      if (still) { ry = y; rx = x; draw(); return; }
+      const y0 = ry, x0 = rx, t0 = performance.now(), dur = 900;
+      const step = now => { const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2; ry = y0 + (y - y0) * e; rx = x0 + (x - x0) * e; draw(); if (k < 1) tween = requestAnimationFrame(step); };
+      tween = requestAnimationFrame(step);
+    };
+    view3d.rebuild = () => {
+      if (model) { scene.remove(model); dispose(model); }
+      const c = LEATHER[state.col];
+      if (state.piece === 'ch') model = holder3d(c, state.ini);
+      else if (state.piece === 'bf') model = wallet3d(c, state.ini);
+      else { model = new T.Group(); const a = wallet3d(c, state.ini), b = holder3d(c, ''); a.position.x = -58; b.position.set(60, -11, 0); model.add(a, b); }
+      scene.add(model); light(); fit();
+      if (intro) { intro = false; if (!still) { ry = -1.1; draw(); go(-.42, .2); } }
+    };
+    let drag = null;
+    host.addEventListener('pointerdown', e => { cancelAnimationFrame(tween); drag = { x: e.clientX, y: e.clientY, ry, rx }; host.setPointerCapture(e.pointerId); });
+    host.addEventListener('pointermove', e => { if (!drag) return; ry = drag.ry + (e.clientX - drag.x) * .011; rx = Math.max(-.9, Math.min(.9, drag.rx + (e.clientY - drag.y) * .007)); draw(); });
+    const end = () => { drag = null; }; host.addEventListener('pointerup', end); host.addEventListener('pointercancel', end);
+    const VIEWS = { front: [0, 0], back: [P, 0], edge: [-1.35, .32], three: [-.42, .2] };
+    $('turn').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(...VIEWS[b.dataset.v]); });
+    const ro3 = new ResizeObserver(fit); ro3.observe(host);
+    setInterval(() => { light(); draw(); }, 60000);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!host.hidden) view3d.rebuild(); });
+    view3d.ok = true;
+  })();
+
+  /* a company's logo, pressed into the back of a card holder */
+  let logoURL = '';
+  function renderLogo() {
+    const c = LEATHER[state.col], id = uid();
+    const AM = 'M22,0 H93 a5,5 0 0 1 5,5 V61 a5,5 0 0 1 -5,5 H5 a5,5 0 0 1 -5,-5 V22 Z', B = 'M0,22 H98 V61 a5,5 0 0 1 -5,5 H5 a5,5 0 0 1 -5,-5 Z';
+    const mark = logoURL ? `<image href="${logoURL}" x="31" y="43" width="36" height="15" preserveAspectRatio="xMidYMid meet"/>` :
+      `<g fill="#fff" font-family="Jost,sans-serif" text-anchor="middle"><circle cx="49" cy="46.5" r="2.6" fill="none" stroke="#fff" stroke-width=".7"/><text x="49" y="55.5" font-size="4.6" font-weight="500" letter-spacing=".5">YOUR LOGO</text></g>`;
+    const r = `<rect x="28" y="40" width="42" height="21"`;
+    $('lpview').innerHTML = `<svg viewBox="-1 -1 102 70" role="img" aria-label="The back of a card holder with ${logoURL ? 'your' : 'an example'} logo pressed in, small and without colour.">` +
+      `<path d="${AM}" transform="translate(1.6 2.4)" fill="#1A1A1A" opacity=".16"/>` + panel(AM, c, 98, 66) + panel(B, c, 98, 66) +
+      `<path d="M95,1.4 V61 a2,2 0 0 1 -2,2 H5 a2,2 0 0 1 -2,-2 V23" fill="none" stroke="${c.stitch}" stroke-width=".42" stroke-dasharray="1.7 1.05" stroke-linecap="round"/>` +
+      `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="98" height="66">${mark}</mask>` +
+      `<g transform="translate(.24 .24)">${r} fill="${c.pl}" mask="url(#${id})"/></g><g transform="translate(-.18 -.18)">${r} fill="${c.pd}" mask="url(#${id})"/></g>${r} fill="${c.press}" mask="url(#${id})"/></svg>`;
+  }
+  const toMask = file => new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('read')); };
+    img.onload = () => {
+      const w0 = img.naturalWidth || 600, h0 = img.naturalHeight || 240, k = Math.min(1, 700 / Math.max(w0, h0));
+      const W = Math.max(1, Math.round(w0 * k)), H = Math.max(1, Math.round(h0 * k));
+      const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      const x = cv.getContext('2d'); x.drawImage(img, 0, 0, W, H); URL.revokeObjectURL(url);
+      const im = x.getImageData(0, 0, W, H), d = im.data;
+      let bl = 0, ba = 0, n = 0;
+      for (let i = 0; i < W; i++) for (const j of [0, H - 1]) { const o = (j * W + i) * 4; bl += .299 * d[o] + .587 * d[o + 1] + .114 * d[o + 2]; ba += d[o + 3]; n++; }
+      bl /= n; ba /= n;
+      const clear = ba < 60, darkBg = !clear && bl < 110;
+      let x0 = W, y0 = H, x1 = -1, y1 = -1;
+      for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+        const a = d[i + 3] / 255, lum = (.299 * d[i] + .587 * d[i + 1] + .114 * d[i + 2]) / 255;
+        let ink = clear ? a : darkBg ? lum * a : (1 - lum) * a;
+        ink = Math.min(1, Math.max(0, (ink - .18) / .6));
+        d[i] = d[i + 1] = d[i + 2] = 255; d[i + 3] = Math.round(ink * 255);
+        if (ink > .1) { const px = p % W, py = (p / W) | 0; if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py; }
+      }
+      if (x1 < 0) { rej(new Error('empty')); return; }
+      x.putImageData(im, 0, 0);
+      const out = document.createElement('canvas'); out.width = x1 - x0 + 1; out.height = y1 - y0 + 1;
+      out.getContext('2d').drawImage(cv, x0, y0, out.width, out.height, 0, 0, out.width, out.height);
+      res(out.toDataURL('image/png'));
+    };
+    img.src = url;
+  });
+  $('logo-file').addEventListener('change', async e => {
+    const file = e.target.files && e.target.files[0]; if (!file) return;
+    $('logo-err').textContent = '';
+    try { logoURL = await toMask(file); $('logo-reset').hidden = false; renderLogo(); }
+    catch (err) { $('logo-err').textContent = err.message === 'empty' ? 'No logo shapes found in that file. Try a version on a plain background.' : 'That file could not be read. Try a PNG, JPG, SVG or WebP.'; }
+    e.target.value = '';
+  });
+  $('logo-reset').addEventListener('click', () => { logoURL = ''; $('logo-reset').hidden = true; $('logo-err').textContent = ''; renderLogo(); });
+
+  /* moving between sections passes through the corner */
+  {
+    const wipe = $('wipe');
+    for (const a of document.querySelectorAll('a[href^="#"]')) {
+      a.addEventListener('click', e => {
+        const target = document.getElementById(a.getAttribute('href').slice(1));
+        if (!target || still || a.id === 'send') return;
+        e.preventDefault();
+        wipe.className = 'wipe in';
+        setTimeout(() => {
+          target.scrollIntoView({ behavior: 'instant', block: 'start' });
+          const h = target.querySelector('h1, h2') || target; h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
+          wipe.className = 'wipe out';
+          setTimeout(() => { wipe.className = 'wipe'; }, 520);
+        }, 440);
+      });
+    }
+  }
+
+  /* calibration */
+  const dlg = $('cal'), range = $('cal-range'), cc = $('cal-card');
+  const sizeCard = v => { cc.style.width = (85.6 * v) + 'px'; cc.style.height = (54 * v) + 'px'; };
+  $('cal-open').addEventListener('click', () => {
+    range.value = state.ppm; sizeCard(state.ppm);
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+  });
+  range.addEventListener('input', () => sizeCard(+range.value));
+  dlg.addEventListener('close', () => {
+    if (dlg.returnValue === 'save') { state.ppm = +range.value; state.trueSize = true; $('true').checked = true; save(); render(); }
+  });
+  render();
+}
+</script>
+</body>
+</html>
