@@ -222,6 +222,7 @@ input[type=range]{width:100%;accent-color:var(--clay);min-height:44px}
         <dl class="facts">
           <dt>Card holder</dt><dd>Tk 1,450</dd>
           <dt>Slim wallet</dt><dd>Tk 2,450</dd>
+          <dt>Valet tray</dt><dd>Tk 1,650</dd>
           <dt>Pre-orders open</dt><dd>18 January 2027</dd>
         </dl>
         <div class="row"><a class="btn" href="#pieces">Reserve a piece</a><button class="btn ghost" id="push" type="button" aria-pressed="false">Push the card out</button></div>
@@ -240,8 +241,8 @@ input[type=range]{width:100%;accent-color:var(--clay);min-height:44px}
     <div>
       <h2>Why the corner, and why 90 East</h2>
       <p class="lead">Dhaka sits at 90 degrees east. A corner is a 90° angle, and east is the right-hand side. So the name points at the one corner we take away.</p>
-      <p>The facet is the same on everything we make: 45°, on the top-right as you carry the piece, 22 mm along each side. There is no logo on the front. You know a 90 East piece by its shape.</p>
-      <p>On the wallet, the stitching turns along the facet. On the card holder it leaves about 3.5 mm of card showing, enough for a thumb.</p>
+      <p>The facet is the same on everything we make: 45°, on the top-right as you carry the piece, 22 mm along each side on small pieces and one fifth of the width on larger ones. There is no logo on the front. You know a 90 East piece by its shape.</p>
+      <p>On the wallet, the stitching turns along the facet. On the card holder it leaves about 3.5 mm of card showing, enough for a thumb. On the valet tray, both walls slope to the floor at that corner, so coins tip straight out.</p>
       <p>In Bangla, the name is <span lang="bn">৯০° পূর্ব</span>.</p>
     </div>
     <div class="gwrap"><svg class="globe" id="globe" viewBox="-64 -64 128 128" tabindex="0" role="img" aria-label="A globe centred on the 90th meridian east, with Dhaka marked at 23.8 degrees north, 90.4 degrees east. Drag or use the arrow keys to turn it."></svg>
@@ -251,7 +252,7 @@ input[type=range]{width:100%;accent-color:var(--clay);min-height:44px}
 <section class="band light" id="pieces">
   <div class="in">
     <h2>The pieces</h2>
-    <p class="lead">Three to start. Pick one, choose the leather, add initials if you like, and see it at its real size.</p>
+    <p class="lead">Four to choose from, and a cable keeper to add to any order. Pick one, choose the leather, add initials if you like, and see it at its real size.</p>
     <div class="pieces">
       <div class="stage" id="stage">
         <div class="view" id="view"></div>
@@ -267,6 +268,8 @@ input[type=range]{width:100%;accent-color:var(--clay);min-height:44px}
         <div class="group"><label class="label" for="ini">Initials, pressed on the front (optional)</label>
           <input type="text" id="ini" maxlength="3" autocomplete="off" spellcheck="false" placeholder="ABC" aria-describedby="ini-err">
           <p class="err" id="ini-err" aria-live="polite"></p></div>
+        <div class="group addon"><div class="toggle"><label for="ck"><input type="checkbox" id="ck"> Add a cable keeper, Tk 450 <span id="ck-pic"></span></label></div>
+          <p class="label">A leather strap that keeps a charger cable coiled. It comes with another piece and is not sold on its own.</p></div>
         <div class="toggle"><label for="true"><input type="checkbox" id="true"> Show at true size</label><button class="linkbtn" type="button" id="cal-open">Match your screen</button></div>
         <dl class="spec" id="spec"></dl>
         <div class="ticket" id="ticket">
@@ -368,12 +371,14 @@ input[type=range]{width:100%;accent-color:var(--clay);min-height:44px}
   const PIECES = {
     ch: { name: 'Card holder', code: 'CH-01', size: '98 × 66 mm', inside: 'Three pockets, one each side and one in the centre. Holds four to six cards.', price: 1450, co: [1050, 950], w: 98, h: 66 },
     bf: { name: 'Slim wallet', code: 'BF-01', size: '105 × 88 mm closed', inside: 'Two card slots, two hidden pockets and a note pocket that takes a 1,000-taka note flat. Holds up to ten cards.', price: 2450, co: [1850, 1700], w: 105, h: 88 },
+    vt: { name: 'Valet tray', code: 'VT-01', size: '160 × 160 mm floor, 32 mm walls', inside: 'Keys, a watch, coins and rings, by the bed or on a desk. Three corners snap; at the facet the walls slope to the floor, so things tip out. Unsnaps flat.', price: 1650, co: [1200, 1100], w: 164, h: 164 },
     set: { name: 'Gift set', code: 'Set', size: 'Card holder and slim wallet', inside: 'Both pieces in one 90 East box, in the same leather.', price: 3600, co: [2700, 2500], w: 231, h: 104 }
   };
   const SHAPE = {
     ch: { A: 'M5,0 H76 L98,22 V61 a5,5 0 0 1 -5,5 H5 a5,5 0 0 1 -5,-5 V5 a5,5 0 0 1 5,-5 Z', B: 'M0,22 H98 V61 a5,5 0 0 1 -5,5 H5 a5,5 0 0 1 -5,-5 Z', st: 'M3,1.4 V61 a2,2 0 0 0 2,2 H93 a2,2 0 0 0 2,-2 V23', ini: [7, 60.6], w: 98, h: 66 },
     bf: { A: 'M0,0 H83 L105,22 V83 a5,5 0 0 1 -5,5 H0 Z', st: 'M79.76,1.4 L102,23.24 V83 a2,2 0 0 1 -2,2 H2', ini: [8, 81.6], w: 105, h: 88 }
   };
+  const KEEPER = { name: 'Cable keeper', price: 450, co: 350 };
   const tk = n => 'Tk ' + n.toLocaleString('en-US');
   let uidN = 0;
   const uid = () => 'u' + (++uidN);
@@ -411,7 +416,25 @@ input[type=range]{width:100%;accent-color:var(--clay);min-height:44px}
       `<path d="${s.st}" fill="none" stroke="${c.stitch}" stroke-width=".42" stroke-dasharray="1.7 1.05" stroke-linecap="round"/>` +
       pressed(ini, s.ini[0], s.ini[1], c, 4.6);
   }
+  function tray2d(c, ini) {
+    /* seen from above: the inner faces of the walls show as bands; at the facet corner they narrow to nothing */
+    const fins = [[0, 0, -1, -1], [0, 164, -1, 1], [164, 164, 1, 1]].map(([x, y, dx, dy]) => {
+      const L = 22.63, px = -dy * 1.414, py = dx * 1.414, ex = x + dx * L, ey = y + dy * L;
+      return `<path d="M${x + px},${y + py} L${ex + px},${ey + py} L${ex - px},${ey - py} L${x - px},${y - py} Z" fill="${c.base}" stroke="${c.edge}" stroke-width=".8"/>`;
+    }).join('');
+    const O = 'M0,0 H164 V164 H0 Z', F = 'M11,11 H130 L162,2 L153,34 V153 H11 Z';
+    const band = (pts, dark) => `<path d="M${pts} Z" fill="${dark ? '#000' : '#fff'}" opacity="${dark ? .34 : .08}"/>`;
+    return `<path d="${O}" transform="translate(1.6 2.4)" fill="#1A1A1A" opacity=".16"/>` + fins + panel(O, c, 164, 164) +
+      `<path d="M0,0 H164 V164 H0 Z M2,2 V162 H162 V2 Z" fill="${c.edge}" fill-rule="evenodd"/>` +
+      band('2,2 162,2 130,11 11,11', true) + band('2,2 11,11 11,153 2,162', true) +
+      band('162,2 162,162 153,153 153,34', false) + band('2,162 162,162 153,153 11,153', false) +
+      panel(F, c, 164, 164) + pressed(ini, 22, 130, c, 6.2);
+  }
+  const keeperSvg = c => `<svg viewBox="-1 -1 132 24" width="84" height="15" aria-hidden="true" style="flex:none"><path d="M5,0 H108 L130,22 H5 A5,5 0 0 1 0,17 V5 A5,5 0 0 1 5,0 Z" fill="${c.base}" stroke="${c.edge}" stroke-width=".8"/>` +
+    `<rect x="6.5" y="8.5" width="13" height="5" rx="2.5" fill="#F4EFE8"/><circle cx="33" cy="11" r="5" fill="none" stroke="${c.pl}" stroke-width=".8"/>` +
+    `<circle cx="101" cy="11" r="6.25" fill="${c === LEATHER.black ? '#2b2a29' : '#8a6a45'}" stroke="${c.edge}" stroke-width=".6"/></svg>`;
   function drawPiece(kind, c, ini) {
+    if (kind === 'vt') return { w: 216, h: 216, x: -27, y: -27, body: tray2d(c, ini) };
     if (kind === 'ch') return { w: 102, h: 70, x: -1, y: -1, body: holder(c, ini, false) };
     if (kind === 'bf') return { w: 109, h: 92, x: -1, y: -1, body: wallet(c, ini) };
     const tray = 'M-8,-8 H177 L223,38 V96 H-8 Z';
@@ -622,18 +645,21 @@ input[type=range]{width:100%;accent-color:var(--clay);min-height:44px}
     draw();
   }
   /* pieces */
-  const state = { piece: 'ch', col: 'brown', ini: '', trueSize: false, ppm: 96 / 25.4 };
+  const state = { piece: 'ch', col: 'brown', ini: '', ck: false, trueSize: false, ppm: 96 / 25.4 };
   try { const s = JSON.parse(localStorage.getItem('90e') || '{}'); if (s.ppm > 2 && s.ppm < 12) state.ppm = s.ppm; if (s.col in LEATHER) state.col = s.col; } catch (e) {}
   const save = () => { try { localStorage.setItem('90e', JSON.stringify({ ppm: state.ppm, col: state.col })); } catch (e) {} };
   const $ = id => document.getElementById(id);
   $('seg-piece').innerHTML = Object.entries(PIECES).map(([k, p]) => `<button type="button" data-k="${k}">${p.name}</button>`).join('');
   $('seg-col').innerHTML = Object.entries(LEATHER).map(([k, c]) => `<button type="button" data-k="${k}"><span class="sw"><i style="background:${c.base}"></i>${c.name}</span></button>`).join('');
-  $('co-table').innerHTML = Object.values(PIECES).map(p => `<tr><td>${p.name}</td><td class="n">${tk(p.co[0])}</td><td class="n">${tk(p.co[1])}</td></tr>`).join('');
+  $('co-table').innerHTML = Object.values(PIECES).map(p => `<tr><td>${p.name}</td><td class="n">${tk(p.co[0])}</td><td class="n">${tk(p.co[1])}</td></tr>`).join('') +
+    `<tr><td>${KEEPER.name}, added to an order</td><td class="n">${tk(KEEPER.co)}</td><td class="n">${tk(KEEPER.co)}</td></tr>`;
+  const refOf = () => `90E-${state.piece.toUpperCase()}-${state.col === 'brown' ? 'BR' : 'BK'}${state.ini ? '-' + state.ini : ''}${state.ck ? '-CK' : ''}`;
+  const total = () => PIECES[state.piece].price + (state.ck ? KEEPER.price : 0);
 
   const message = () => {
     const p = PIECES[state.piece];
     return `Hello 90 East, I would like to reserve: ${p.name}, ${LEATHER[state.col].name.toLowerCase()}` +
-      (state.ini ? `, initials ${state.ini.split('').join('.')}.` : ', no initials.') + ` Price ${tk(p.price)}. Reference 90E-${state.piece.toUpperCase()}-${state.col === 'brown' ? 'BR' : 'BK'}${state.ini ? '-' + state.ini : ''}.`;
+      (state.ini ? `, initials ${state.ini.split('').join('.')}.` : ', no initials.') + (state.ck ? ' With a cable keeper.' : '') + ` Price ${tk(total())}. Reference ${refOf()}.`;
   };
   function render() {
     const p = PIECES[state.piece], c = LEATHER[state.col], d = drawPiece(state.piece, c, state.ini);
@@ -647,10 +673,12 @@ input[type=range]{width:100%;accent-color:var(--clay);min-height:44px}
     for (const b of $('seg-piece').children) b.setAttribute('aria-pressed', String(b.dataset.k === state.piece));
     for (const b of $('seg-col').children) b.setAttribute('aria-pressed', String(b.dataset.k === state.col));
     $('spec').innerHTML = `<dt>Size</dt><dd>${p.size}</dd><dt>Inside</dt><dd>${p.inside}</dd><dt>Leather</dt><dd>Full-grain cow, ${c.name.toLowerCase()}. Thread and edges match.</dd>`;
-    const ref = `90E-${state.piece.toUpperCase()}-${state.col === 'brown' ? 'BR' : 'BK'}${state.ini ? '-' + state.ini : ''}`;
-    $('tk-rows').innerHTML = `<dt>Piece</dt><dd>${p.name}</dd><dt>Leather</dt><dd>${c.name}</dd><dt>Initials</dt><dd>${state.ini || 'None'}</dd>`;
+    const ref = refOf();
+    $('tk-rows').innerHTML = `<dt>Piece</dt><dd>${p.name}</dd><dt>Leather</dt><dd>${c.name}</dd><dt>Initials</dt><dd>${state.ini || 'None'}</dd>` +
+      (state.ck ? `<dt>${KEEPER.name}</dt><dd>${tk(KEEPER.price)}</dd>` : '');
+    $('ck-pic').innerHTML = keeperSvg(c);
     $('tk-foot').textContent = `Reference ${ref}. Packed in Dhaka, 23.8°N 90.4°E.`;
-    $('price').textContent = tk(p.price);
+    $('price').textContent = tk(total());
     renderLogo();
     update3D();    $('pay').textContent = state.ini ? `Initials ${state.ini} included. Pieces with initials are paid in full by bKash before we make them.` :
       'Book it with Tk 300 by bKash and pay the rest on delivery.';
@@ -666,6 +694,7 @@ input[type=range]{width:100%;accent-color:var(--clay);min-height:44px}
     render();
   });
   $('true').addEventListener('change', e => { state.trueSize = e.target.checked; render(); });
+  $('ck').addEventListener('change', e => { state.ck = e.target.checked; render(); });
 
   const copyText = async (text, el, done) => {
     try { await navigator.clipboard.writeText(text); el.textContent = done; }
@@ -753,14 +782,42 @@ input[type=range]{width:100%;accent-color:var(--clay);min-height:44px}
       const bm = backMark(c, 26, 10.7); bm.position.set(52.5, 12, -3.54); bm.rotation.y = P; g.add(bm);
       g.position.set(-52.5, -44, 0); const w = new T.Group(); w.add(g); return w;
     };
-    let model = null, ry = -.42, rx = .2, tween = 0, intro = true;
+    const tray3d = (c, ini) => {
+      const g = new T.Group(), lm = new T.MeshStandardMaterial({ color: lin(c.base), roughness: .78, bumpMap: grain, bumpScale: .9 }), em = new T.MeshStandardMaterial({ color: lin(c.edge), roughness: .32 });
+      const t = 2, H = 32, S = 160;
+      const solid = (shape, depth) => new T.Mesh(new T.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: .25, bevelSize: .25, bevelSegments: 2, curveSegments: 10 }), [lm, em]);
+      const sq = new T.Shape(); sq.moveTo(0, 0); sq.lineTo(S, 0); sq.lineTo(S, S); sq.lineTo(0, S); sq.lineTo(0, 0);
+      const floor = solid(sq, t); floor.position.z = -t; g.add(floor);
+      /* a wall's profile: full height, or sloping 45 degrees to the floor over its last 32 mm at the facet */
+      const prof = facet => { const s = new T.Shape(); s.moveTo(0, -t); s.lineTo(S, -t); if (facet) { s.lineTo(S, 0); s.lineTo(S - H, H); } else s.lineTo(S, H); s.lineTo(0, H); s.lineTo(0, -t); return s; };
+      const wb = solid(prof(false), t); wb.rotation.x = P / 2; g.add(wb);
+      const wt = solid(prof(true), t); wt.rotation.x = P / 2; wt.position.y = S + t; g.add(wt);
+      const wl = solid(prof(false), t); wl.rotation.set(P / 2, 0, P / 2, 'ZYX'); wl.position.x = -t; g.add(wl);
+      const wr = solid(prof(true), t); wr.rotation.set(P / 2, 0, P / 2, 'ZYX'); wr.position.x = S; g.add(wr);
+      /* three pinched corners, each a doubled fin held by a snap */
+      const fin = new T.Shape(); fin.moveTo(0, 0); fin.lineTo(0, H); fin.lineTo(H, H); fin.lineTo(0, 0);
+      const metal = new T.MeshStandardMaterial({ color: lin(c === LEATHER.black ? '#2b2a29' : '#8a6a45'), metalness: .75, roughness: .4 });
+      for (const [x, y, a] of [[0, S, P * .75], [0, 0, P * 1.25], [S, 0, -P * .25]]) {
+        const f = new T.Group(), m = solid(fin, 4); m.rotation.x = P / 2; m.position.y = 2; f.add(m);
+        const cap = new T.Mesh(new T.CylinderGeometry(6.2, 6.2, 1.2, 28), metal); cap.position.set(11, 2.9, 22); f.add(cap);
+        const sock = new T.Mesh(new T.CylinderGeometry(4.8, 4.8, 1, 24), metal); sock.position.set(11, -2.8, 22); f.add(sock);
+        f.position.set(x, y, 0); f.rotation.z = a; g.add(f);
+      }
+      if (ini) { const d = initials(c, 26, 8, ini); d.position.set(30, 34, .32); g.add(d); }
+      const bm = backMark(c, 30, 12.4); bm.position.set(S / 2, 24, -t - .32); bm.rotation.y = P; g.add(bm);
+      g.position.set(-S / 2, -S / 2, -H / 2 + 1); const w = new T.Group(); w.add(g); return w;
+    };
+    let model = null, ry = -.42, rx = .2, tween = 0, intro = true, lastPiece = '';
+    /* the flat pieces turn in the hand; the tray sits on a table: ry spins it, rx tilts it, and the three-quarter view looks down at a corner with the facet at the back */
+    const isTray = () => state.piece === 'vt';
+    const threeOf = () => isTray() ? [.6, -.9] : [-.42, .2];
     const fit = () => {
       const w = host.clientWidth || 600, h = host.clientHeight || 400;
       renderer.setSize(w, h, false); cam.aspect = w / h;
       if (model) { const s = new T.Box3().setFromObject(model).getBoundingSphere(new T.Sphere()); const fov = cam.fov * P / 180, fh = Math.min(fov, 2 * Math.atan(Math.tan(fov / 2) * cam.aspect)); cam.position.set(0, 0, s.radius / Math.sin(fh / 2) * .8); cam.lookAt(0, 0, 0); }
       cam.updateProjectionMatrix(); draw();
     };
-    const draw = () => { if (model) { model.rotation.set(rx, ry, 0); renderer.render(scene, cam); } };
+    const draw = () => { if (model) { if (isTray()) model.rotation.set(rx, 0, ry); else model.rotation.set(rx, ry, 0); renderer.render(scene, cam); } };
     const light = () => {
       const s = sunNow(), night = s.el < 0, a = ((s.az - 90 + 360) % 360) * P / 180, e = (night ? 40 : Math.min(72, Math.max(16, s.el))) * P / 180;
       sunL.position.set(Math.cos(e) * Math.cos(a) * 300, -Math.cos(e) * Math.sin(a) * 300, Math.sin(e) * 300 + 80);
@@ -779,16 +836,19 @@ input[type=range]{width:100%;accent-color:var(--clay);min-height:44px}
       const c = LEATHER[state.col];
       if (state.piece === 'ch') model = holder3d(c, state.ini);
       else if (state.piece === 'bf') model = wallet3d(c, state.ini);
+      else if (state.piece === 'vt') model = tray3d(c, state.ini);
       else { model = new T.Group(); const a = wallet3d(c, state.ini), b = holder3d(c, ''); a.position.x = -58; b.position.set(60, -11, 0); model.add(a, b); }
       scene.add(model); light(); fit();
-      if (intro) { intro = false; if (!still) { ry = -1.1; draw(); go(-.42, .2); } }
+      const three = threeOf();
+      if (intro) { intro = false; lastPiece = state.piece; if (!still) { ry = -1.1; draw(); go(...three); } else { ry = three[0]; rx = three[1]; draw(); } }
+      else if (state.piece !== lastPiece) { lastPiece = state.piece; go(...three); }
     };
     let drag = null;
     host.addEventListener('pointerdown', e => { cancelAnimationFrame(tween); drag = { x: e.clientX, y: e.clientY, ry, rx }; host.setPointerCapture(e.pointerId); });
-    host.addEventListener('pointermove', e => { if (!drag) return; ry = drag.ry + (e.clientX - drag.x) * .011; rx = Math.max(-.9, Math.min(.9, drag.rx + (e.clientY - drag.y) * .007)); draw(); });
+    host.addEventListener('pointermove', e => { if (!drag) return; ry = drag.ry + (e.clientX - drag.x) * .011; rx = drag.rx + (e.clientY - drag.y) * .007; if (!isTray()) rx = Math.max(-.9, Math.min(.9, rx)); draw(); });
     const end = () => { drag = null; }; host.addEventListener('pointerup', end); host.addEventListener('pointercancel', end);
-    const VIEWS = { front: [0, 0], back: [P, 0], edge: [-1.35, .32], three: [-.42, .2] };
-    $('turn').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(...VIEWS[b.dataset.v]); });
+    const VIEWS = { front: [0, 0], back: [P, 0], edge: [-1.35, .32] }, TRAY_VIEWS = { front: [0, 0], back: [P, P], edge: [.6, -1.38] };
+    $('turn').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(...(b.dataset.v === 'three' ? threeOf() : (isTray() ? TRAY_VIEWS : VIEWS)[b.dataset.v])); });
     const ro3 = new ResizeObserver(fit); ro3.observe(host);
     setInterval(() => { light(); draw(); }, 60000);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!host.hidden) view3d.rebuild(); });
