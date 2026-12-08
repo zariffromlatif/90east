@@ -315,7 +315,7 @@ input[type=range]{width:100%;accent-color:var(--clay);min-height:44px}
         <h2>Gifts for your team</h2>
         <p class="lead">From 20 pieces, each with your logo pressed quietly into the back. Never on the front and never in colour, so it stays something people carry.</p>
         <div class="eid">For Eid ul-Fitr 2027: orders with the deposit paid and logo proof approved by 14 February 2027 arrive before Eid, subject to quantity.</div>
-        <p>Pay 50% to confirm and the rest on delivery. Delivery within three weeks of the approved proof, inside Dhaka included. Every piece carries our three-year repair promise.</p>
+        <p>Pay 50% to confirm and the rest on delivery. Delivery within three weeks of the approved proof, to one address anywhere in Bangladesh, included. Every piece carries our three-year repair promise.</p>
         <button class="btn" type="button" id="co-copy">Copy a company enquiry</button>
         <p class="status" id="co-status" aria-live="polite"></p>
       </div>
@@ -340,9 +340,9 @@ input[type=range]{width:100%;accent-color:var(--clay);min-height:44px}
   <div class="in">
     <div class="foot">
       <div><svg class="logo" viewBox="-6 -6 557 112" fill="currentColor" role="img" aria-label="90 East"><use href="#wordmark"/></svg><p style="margin-top:14px">Leather goods designed and made in Dhaka, Bangladesh.</p><p><span lang="bn">৯০° পূর্ব, ঢাকা</span><br>23.8°N 90.4°E</p></div>
-      <div><h3>Ordering</h3><p>Book a plain piece with Tk 300 by bKash and pay the rest on delivery. Pieces with initials are paid in full before we make them.</p></div>
+      <div><h3>Ordering</h3><p>Book any piece with 10% of its price by bKash. When it is ready, pay the rest by bKash or in cash on delivery; for initials, by bKash before we press them. It ships within 48 hours of full payment.</p></div>
       <div><h3>Three-year repair promise</h3><p>If the stitching, an edge, a snap or the leather itself fails in normal use within three years, we repair or replace the piece free and pay the delivery back to you. Normal wear, patina, water damage and cuts are not covered.</p></div>
-      <div><h3>Delivery</h3><p>By courier across Bangladesh. The delivery charge is confirmed with your order.</p></div>
+      <div><h3>Delivery</h3><p>By courier anywhere in Bangladesh, included in the price. Nothing is added at checkout.</p></div>
       <div><h3>Contact</h3><p id="contact">Our WhatsApp number and Instagram go up here when pre-orders open on 18 January 2027.</p></div>
     </div>
     <p class="small">© 2026 90 East, Dhaka. Products are shown as scale drawings until photographs are ready.</p>
@@ -656,11 +656,12 @@ input[type=range]{width:100%;accent-color:var(--clay);min-height:44px}
     `<tr><td>${KEEPER.name}, added to an order</td><td class="n">${tk(KEEPER.co)}</td><td class="n">${tk(KEEPER.co)}</td></tr>`;
   const refOf = () => `90E-${state.piece.toUpperCase()}-${state.col === 'brown' ? 'BR' : 'BK'}${state.ini ? '-' + state.ini : ''}${state.ck ? '-CK' : ''}`;
   const total = () => PIECES[state.piece].price + (state.ck ? KEEPER.price : 0);
+  const booking = () => Math.floor(total() * .1 / 5) * 5;
 
   const message = () => {
     const p = PIECES[state.piece];
     return `Hello 90 East, I would like to reserve: ${p.name}, ${LEATHER[state.col].name.toLowerCase()}` +
-      (state.ini ? `, initials ${state.ini.split('').join('.')}.` : ', no initials.') + (state.ck ? ' With a cable keeper.' : '') + ` Price ${tk(total())}. Reference ${refOf()}.`;
+      (state.ini ? `, initials ${state.ini.split('').join('.')}.` : ', no initials.') + (state.ck ? ' With a cable keeper.' : '') + ` Price ${tk(total())}, delivery included. Booking ${tk(booking())} by bKash. Reference ${refOf()}.`;
   };
   function render() {
     const p = PIECES[state.piece], c = LEATHER[state.col], d = drawPiece(state.piece, c, state.ini);
@@ -676,13 +677,14 @@ input[type=range]{width:100%;accent-color:var(--clay);min-height:44px}
     $('spec').innerHTML = `<dt>Size</dt><dd>${p.size}</dd><dt>Inside</dt><dd>${p.inside}</dd><dt>Leather</dt><dd>Full-grain cow, ${c.name.toLowerCase()}. Thread and edges match.</dd><dt>Promise</dt><dd>Repaired or replaced free for three years if it fails in normal use.</dd>`;
     const ref = refOf();
     $('tk-rows').innerHTML = `<dt>Piece</dt><dd>${p.name}</dd><dt>Leather</dt><dd>${c.name}</dd><dt>Initials</dt><dd>${state.ini || 'None'}</dd>` +
-      (state.ck ? `<dt>${KEEPER.name}</dt><dd>${tk(KEEPER.price)}</dd>` : '');
+      (state.ck ? `<dt>${KEEPER.name}</dt><dd>${tk(KEEPER.price)}</dd>` : '') + `<dt>Delivery</dt><dd>Included</dd>`;
     $('ck-pic').innerHTML = keeperSvg(c);
     $('tk-foot').textContent = `Reference ${ref}. Packed in Dhaka, 23.8°N 90.4°E.`;
     $('price').textContent = tk(total());
     renderLogo();
-    update3D();    $('pay').textContent = state.ini ? `Initials ${state.ini} included. Pieces with initials are paid in full by bKash before we make them.` :
-      'Book it with Tk 300 by bKash and pay the rest on delivery.';
+    update3D();    $('pay').textContent = `Book it with ${tk(booking())} by bKash, 10% of the price. ` + (state.ini ?
+      `When it is ready, pay the rest by bKash; we press ${state.ini} and send it within 48 hours.` :
+      'When it is ready, pay the rest by bKash or in cash on delivery.');
     const send = $('send');
     if (CONTACT.whatsapp) { send.hidden = false; send.href = 'https://wa.me/' + CONTACT.whatsapp + '?text=' + encodeURIComponent(message()); }
   }
