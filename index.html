@@ -150,7 +150,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
 td.n{font-size:20px}
 .eid{border:1px solid var(--ink);padding:16px 18px;margin:22px 0}
 footer.band{background:var(--deep);color:var(--box);padding-bottom:40px}
-.foot{display:grid;grid-template-columns:minmax(0,4fr) repeat(3,minmax(0,3fr));gap:32px}
+.foot{display:grid;grid-template-columns:minmax(0,4fr) repeat(4,minmax(0,3fr));gap:32px}
 .foot .logo{width:170px;color:var(--box)}
 .foot p{color:#cfc3b6;font-size:15px}
 .foot h3{font-size:17px}
@@ -315,7 +315,7 @@ input[type=range]{width:100%;accent-color:var(--clay);min-height:44px}
         <h2>Gifts for your team</h2>
         <p class="lead">From 20 pieces, each with your logo pressed quietly into the back. Never on the front and never in colour, so it stays something people carry.</p>
         <div class="eid">For Eid ul-Fitr 2027: orders with the deposit paid and logo proof approved by 14 February 2027 arrive before Eid, subject to quantity.</div>
-        <p>Pay 50% to confirm and the rest on delivery. Delivery within three weeks of the approved proof, inside Dhaka included.</p>
+        <p>Pay 50% to confirm and the rest on delivery. Delivery within three weeks of the approved proof, inside Dhaka included. Every piece carries our three-year repair promise.</p>
         <button class="btn" type="button" id="co-copy">Copy a company enquiry</button>
         <p class="status" id="co-status" aria-live="polite"></p>
       </div>
@@ -341,6 +341,7 @@ input[type=range]{width:100%;accent-color:var(--clay);min-height:44px}
     <div class="foot">
       <div><svg class="logo" viewBox="-6 -6 557 112" fill="currentColor" role="img" aria-label="90 East"><use href="#wordmark"/></svg><p style="margin-top:14px">Leather goods designed and made in Dhaka, Bangladesh.</p><p><span lang="bn">৯০° পূর্ব, ঢাকা</span><br>23.8°N 90.4°E</p></div>
       <div><h3>Ordering</h3><p>Book a plain piece with Tk 300 by bKash and pay the rest on delivery. Pieces with initials are paid in full before we make them.</p></div>
+      <div><h3>Three-year repair promise</h3><p>If the stitching, an edge, a snap or the leather itself fails in normal use within three years, we repair or replace the piece free and pay the delivery back to you. Normal wear, patina, water damage and cuts are not covered.</p></div>
       <div><h3>Delivery</h3><p>By courier across Bangladesh. The delivery charge is confirmed with your order.</p></div>
       <div><h3>Contact</h3><p id="contact">Our WhatsApp number and Instagram go up here when pre-orders open on 18 January 2027.</p></div>
     </div>
@@ -672,7 +673,7 @@ input[type=range]{width:100%;accent-color:var(--clay);min-height:44px}
       "Drawn to scale from the maker's spec sheet. Photographs of the first pieces follow in January.";
     for (const b of $('seg-piece').children) b.setAttribute('aria-pressed', String(b.dataset.k === state.piece));
     for (const b of $('seg-col').children) b.setAttribute('aria-pressed', String(b.dataset.k === state.col));
-    $('spec').innerHTML = `<dt>Size</dt><dd>${p.size}</dd><dt>Inside</dt><dd>${p.inside}</dd><dt>Leather</dt><dd>Full-grain cow, ${c.name.toLowerCase()}. Thread and edges match.</dd>`;
+    $('spec').innerHTML = `<dt>Size</dt><dd>${p.size}</dd><dt>Inside</dt><dd>${p.inside}</dd><dt>Leather</dt><dd>Full-grain cow, ${c.name.toLowerCase()}. Thread and edges match.</dd><dt>Promise</dt><dd>Repaired or replaced free for three years if it fails in normal use.</dd>`;
     const ref = refOf();
     $('tk-rows').innerHTML = `<dt>Piece</dt><dd>${p.name}</dd><dt>Leather</dt><dd>${c.name}</dd><dt>Initials</dt><dd>${state.ini || 'None'}</dd>` +
       (state.ck ? `<dt>${KEEPER.name}</dt><dd>${tk(KEEPER.price)}</dd>` : '');
